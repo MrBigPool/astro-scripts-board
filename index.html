@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Astro ad scripts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#111213);--col:light-dark(#e2e5e8,#1a1c1e);--card:light-dark(#fff,#232629);--ink:light-dark(#1a1a1a,#f1f2f3);--mute:light-dark(#5d6368,#a3a9ae);--line:light-dark(#d3d7db,#33373b);--red:#b3312c;--blue:#a9d6e5;--top:#1a1a1a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--top);color:#fff;padding:20px}
+header>div{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
+h1 b{color:var(--red)}
+header p{margin:8px 0 0;color:#c9cdd1;max-width:62ch;font-size:15px}
+#who{color:#c9cdd1;font-size:14px;display:none;align-items:center;gap:10px}
+#who button{background:none;border:1px solid #555;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font:600 13px Montserrat,sans-serif;cursor:pointer}
+#msg{max-width:1500px;margin:12px auto 0;padding:0 20px;color:var(--mute);font-size:14px;min-height:1em}
+#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;max-width:1500px;margin:0 auto;padding:12px 20px 40px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start}
+.col{background:var(--col);border-radius:14px;padding:12px;scroll-snap-align:start;min-height:200px}
+.col.over{outline:3px solid var(--blue)}
+.col h2{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:15px;font-weight:700}
+.col h2 span{background:var(--card);border-radius:99px;padding:1px 10px;font-size:13px;color:var(--mute)}
+.list{display:grid;gap:10px}
+.empty{margin:0;padding:22px 8px;text-align:center;color:var(--mute);font-size:13px;border:2px dashed var(--line);border-radius:10px}
+.card{background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0/.08);border:1px solid var(--line)}
+.card:hover{border-color:var(--mute)}.card:focus-visible{outline:3px solid var(--blue)}
+.card.drag{opacity:.4}
+.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);font-weight:600}
+.flag{background:var(--red);color:#fff;border-radius:6px;padding:1px 8px}
+.flag.scout{background:#2c5f73}
+.card h3{margin:6px 0 8px;font-size:17px;line-height:1.25;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--bg);border-radius:6px;padding:2px 8px;font-size:13px}
+.cell{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--mute)}
+.cell i{width:10px;height:10px;border-radius:50%;flex:none}
+.res{margin-top:8px;font-size:13px;font-weight:600}
+.by{margin-top:6px;font-size:12px;color:var(--mute)}
+.prog{margin-top:10px;height:6px;background:var(--bg);border-radius:9px;overflow:hidden}.prog b{display:block;height:100%;background:var(--red)}
+dialog{width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+.dh{position:sticky;top:0;background:var(--top);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:start;z-index:1}
+.dh>div{flex:1}.dh small{color:#c9cdd1;font-weight:600}
+.dh h2{margin:2px 0 8px;font-size:clamp(22px,4vw,30px);line-height:1.1}
+.dh .chips span{background:#2c2f33;color:#fff}
+.x{background:none;border:2px solid #555;color:#fff;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none}
+.db{padding:18px 20px 40px;display:grid;gap:16px}
+.box{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
+.box h3{margin:0 0 10px;font-size:16px}
+.box p{margin:0}
+.heads{border-color:var(--red);background:light-dark(#fbeceb,#2a1a19)}
+.say ol{margin:0;padding-left:22px;display:grid;gap:8px}
+.say li,.say p{font-size:18px;line-height:1.45}
+.lab{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 4px}
+.lab:first-of-type{margin-top:0}
+.steps{margin:0;padding-left:22px;display:grid;gap:6px}
+.chk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
+textarea,input[type=password]{width:100%;font:16px/1.5 Montserrat,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:96px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button,.go{font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.btns button.on,.go{background:var(--red);border-color:var(--red);color:#fff}
+.btns button:disabled{opacity:.45;cursor:not-allowed}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.ghost{background:none;border:0;color:var(--red);font:600 14px Montserrat,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+#login{max-width:440px;margin:48px auto;padding:0 20px;display:none}
+#login form{display:grid;gap:12px}
+#login .err{color:var(--red);font-weight:600;min-height:1.5em;margin:0}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;max-width:90vw;z-index:9}
+@media(max-width:700px){#board{grid-auto-columns:85vw}}
+</style>
+</head>
+<body>
+<header><div>
+<div><h1>Astro <b>ad scripts</b></h1>
+<p>Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it.</p></div>
+<div id="who"><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
+</div></header>
+<section id="login" class="box">
+<h3>Sign in</h3>
+<form id="loginForm">
+<label for="keyIn">Your board key (Luke sends it to you once)</label>
+<input id="keyIn" type="password" autocomplete="current-password" required>
+<button class="go" type="submit">Open the board</button>
+<p class="err" id="loginErr" role="alert"></p>
+</form>
+</section>
+<p id="msg"></p>
+<main id="board"></main>
+<dialog id="dlg"></dialog>
+<div id="toast" role="status"></div>
+<script>
+{
+// Atlas (Supabase). The publishable key is public by design; every function checks the person's own board key.
+const ATLAS="https://bmhwyaszjisctpjiusfz.supabase.co", PUB="sb_publishable_g_oeEtj8M1VbfmvcQnlsgQ_M5Zks1a4";
+const COLS=[
+  {k:"luke",n:"Waiting on Luke",st:["Idea","Draft","Needs fixes","Ready"],to:"Ready"},
+  {k:"ready",n:"Ready to film",st:["Approved"],to:"Approved"},
+  {k:"filmed",n:"Filmed, needs edit",st:["Filmed"],to:"Filmed"},
+  {k:"launch",n:"Ready to launch",st:["Edited"],to:"Edited"},
+  {k:"live",n:"Live",st:["Live"],to:"Live"},
+  {k:"paused",n:"Paused",st:["Paused"],to:"Paused"}];
+const CHECK=["Read it out loud once","Phone on Do Not Disturb, lens wiped, filming vertical","Film all 3 openings","Get every shot on the list","Upload the clips to the shared folder","Move this card to Filmed, needs edit"];
+const RATINGS=["Love it","Good","Needs work","Not for us"];
+const WANT={Money:"#2e8b57",Safety:"#d98c1f",Family:"#c2477a",Comfort:"#6aa9c4",Pride:"#7b5cc4",Ease:"#3b82c4",Trust:"#555",Clean:"#47b39d"};
+const LEVEL={1:"L1 Unaware",2:"L2 Problem",3:"L3 Solution",4:"L4 Proof",5:"L5 Offer"};
+const $=id=>document.getElementById(id);
+const board=$("board"),msg=$("msg"),dlg=$("dlg"),toast=$("toast");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const arr=v=>Array.isArray(v)?v:[];
+let key=null,me=null,rows=[],openId=null,dragId=null,busy=0;
+try{key=localStorage.getItem("astroBoardKey")}catch{}
+
+function say(t){toast.textContent=t;toast.style.display="block";clearTimeout(say.t);say.t=setTimeout(()=>toast.style.display="none",4500)}
+async function rpc(fn,args={}){
+  const r=await fetch(`${ATLAS}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({p_key:key,...args})});
+  const t=await r.text();
+  if(!r.ok){let m="";try{m=JSON.parse(t).message}catch{}throw new Error(m||`Atlas error ${r.status}`)}
+  return JSON.parse(t);
+}
+const isOwner=()=>me&&me.role==="owner";
+const colOf=r=>(COLS.find(c=>c.st.includes(r.status))||COLS[0]).k;
+const ord=r=>typeof r.order==="number"?r.order:1e9;
+const inCol=k=>rows.filter(r=>colOf(r)===k).sort((a,b)=>ord(a)-ord(b)||String(a.title).localeCompare(b.title));
+const done=r=>CHECK.filter((_,i)=>r.checks&&r.checks["c"+i]).length;
+const money=n=>n==null?"":"$"+Math.round(Number(n)).toLocaleString();
+const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const lvl=r=>`${LEVEL[r.level]||""}${r.want?" · "+r.want:""}`;
+const results=r=>r.results?`${money(r.results.spend)} spent · ${r.results.leads??0} leads · ${r.results.booked_jobs??0} booked`:"";
+
+function card(r){
+  const n=done(r),tag=r.priority?`<span class="flag">${esc(r.priority)}</span>`:r.source==="scout"?`<span class="flag scout">Ad Scout</span>`:"<span></span>";
+  return `<article class="card" draggable="true" tabindex="0" data-id="${esc(r.id)}">
+<div class="top">${tag}<span>${esc(r.code||r.run_date||"")}</span></div>
+<h3>${esc(r.title)}</h3>
+<div class="chips">${[r.who,r.format,r.length].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+${r.level||r.want?`<div class="cell"><i style="background:${WANT[r.want]||"#888"}"></i>${esc(lvl(r))}</div>`:""}
+${r.results?`<div class="res">${esc(results(r))}</div>`:""}
+${r.rating?`<div class="by">Luke: ${esc(r.rating)}</div>`:""}
+${n?`<div class="prog" title="${n} of ${CHECK.length} checklist steps done"><b style="width:${n/CHECK.length*100}%"></b></div>`:""}
+${r.updated_by?`<div class="by">${esc(r.updated_by)}, ${esc(ago(r.updated_at))}</div>`:""}
+</article>`;
+}
+function render(){
+  board.innerHTML=COLS.map(c=>{const cs=inCol(c.k);
+    return `<section class="col" data-col="${c.k}"><h2>${c.n}<span>${cs.length}</span></h2><div class="list">${cs.map(card).join("")||'<p class="empty">Drop a card here</p>'}</div></section>`}).join("");
+}
+
+function detail(r){
+  const k=colOf(r),pre=k==="luke";
+  const moveBtns=COLS.map(c=>{const lock=!isOwner()&&c.k==="ready"&&pre;return `<button type="button" data-to="${c.k}" class="${c.k===k?"on":""}" ${lock?"disabled":""}>${c.n}</button>`}).join("");
+  return `<div class="dh"><div><small>${esc(r.code||(r.source==="scout"?"Ad Scout, "+(r.run_date||""):""))}</small><h2>${esc(r.title)}</h2>
+<div class="chips">${[r.who,r.area,r.format,r.length,lvl(r)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
+<button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<div class="db">
+${r.heads?`<div class="box heads"><h3>Heads up</h3><p>${esc(r.heads)}</p></div>`:""}
+${r.results?`<div class="box"><h3>How it's doing</h3><p>${esc(results(r))}${r.results.cost_per_lead?` · ${esc(money(r.results.cost_per_lead))} a lead`:""}</p></div>`:""}
+<div class="box say"><h3>Say this</h3>
+${arr(r.hooks).length?`<span class="lab">Opening line (film all 3, we test which works)</span><ol>${arr(r.hooks).map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:""}
+${r.body?`<span class="lab">Then</span><p>${esc(r.body)}</p>`:""}
+${r.close?`<span class="lab">Close</span><p>${esc(r.close)}</p>`:""}</div>
+${arr(r.steps).length?`<div class="box"><h3>How to film it</h3><ol class="steps">${arr(r.steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
+<div class="box chk"><h3>Checklist</h3>${CHECK.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${r.checks&&r.checks["c"+i]?"checked":""}> ${esc(c)}</label>`).join("")}</div>
+<div class="box"><h3>Notes</h3><textarea id="notes" placeholder="Anything the team should know: where the clips are, what to fix…">${esc(r.notes)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>
+<div class="box"><h3>Move to</h3><div class="btns">${moveBtns}</div>
+${!isOwner()&&pre?`<div class="hint">Only Luke moves a script to Ready to film.</div>`:""}
+${isOwner()?`<button class="ghost" type="button" id="retire">Take it off the board</button>`:""}</div>
+${isOwner()?`<div class="box"><h3>Your rating (the Ad Scout learns from it)</h3><div class="btns" id="rate">${RATINGS.map(x=>`<button type="button" data-rate="${x}" class="${r.rating===x?"on":""}">${x}</button>`).join("")}</div>
+<span class="lab">Why (optional)</span><textarea id="fb" placeholder="What to do more or less of next time">${esc(r.feedback)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>`
+:r.rating?`<div class="box"><h3>Luke's rating</h3><p>${esc(r.rating)}${r.feedback?`: ${esc(r.feedback)}`:""}</p></div>`:""}
+</div>`;
+}
+function openCard(id){const r=rows.find(x=>x.id===id);if(!r)return;openId=id;dlg.innerHTML=detail(r);if(!dlg.open)dlg.showModal()}
+function refreshOpen(){
+  if(!dlg.open||!openId)return;const r=rows.find(x=>x.id===openId);if(!r){dlg.close();return}
+  const a=document.activeElement;
+  if(a&&a.tagName==="TEXTAREA"&&dlg.contains(a))return;
+  const y=dlg.scrollTop;dlg.innerHTML=detail(r);dlg.scrollTop=y;
+}
+function put(row){const i=rows.findIndex(x=>x.id===row.id);if(i<0)rows.push(row);else rows[i]=row;render();refreshOpen()}
+
+async function change(fn,args,optimistic){
+  const r=rows.find(x=>x.id===args.p_id),before=r&&{...r};
+  if(r&&optimistic){Object.assign(r,optimistic);render();refreshOpen()}
+  busy++;
+  try{put(await rpc(fn,args))}
+  catch(e){if(before)put(before);say(e.message==="bad key"?"Your key stopped working. Sign in again.":e.message||"That didn't save. Try again.");if(e.message==="bad key")signOut()}
+  finally{busy--}
+}
+function move(id,toCol,beforeId){
+  const c=COLS.find(x=>x.k===toCol),r=rows.find(x=>x.id===id);if(!c||!r)return;
+  const status=c.st.includes(r.status)?r.status:c.to;
+  if(!isOwner()&&toCol==="ready"&&colOf(r)==="luke"){say("Only Luke moves a script to Ready to film.");return}
+  const list=inCol(toCol).filter(x=>x.id!==id);let o;
+  const i=beforeId?list.findIndex(x=>x.id===beforeId):-1;
+  const ords=list.map(x=>typeof x.order==="number"?x.order:null);
+  if(i<0)o=(ords.filter(x=>x!=null).reduce((a,b)=>Math.max(a,b),0))+1;
+  else{const b=ords[i]??i+1,a=i>0?(ords[i-1]??i):b-1;o=(a+b)/2}
+  if(status===r.status&&o===r.order)return;
+  change("board_move",{p_id:id,p_status:status,p_order:o},{status,order:o});
+}
+
+board.addEventListener("click",e=>{const c=e.target.closest(".card");if(c)openCard(c.dataset.id)});
+board.addEventListener("keydown",e=>{if(e.key==="Enter"){const c=e.target.closest(".card");if(c)openCard(c.dataset.id)}});
+board.addEventListener("dragstart",e=>{const c=e.target.closest(".card");if(!c)return;dragId=c.dataset.id;c.classList.add("drag");e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",dragId)});
+board.addEventListener("dragend",()=>{dragId=null;board.querySelectorAll(".drag,.over").forEach(x=>x.classList.remove("drag","over"))});
+board.addEventListener("dragover",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();board.querySelectorAll(".over").forEach(x=>x!==col&&x.classList.remove("over"));col.classList.add("over")});
+board.addEventListener("drop",e=>{const col=e.target.closest(".col");if(!col||!dragId)return;e.preventDefault();const t=e.target.closest(".card");move(dragId,col.dataset.col,t&&t.dataset.id!==dragId?t.dataset.id:null)});
+
+dlg.addEventListener("click",e=>{
+  if(e.target===dlg||e.target.id==="close"){dlg.close();return}
+  if(!openId)return;
+  const b=e.target.closest("[data-to]");if(b&&!b.disabled){move(openId,b.dataset.to,null);return}
+  const rb=e.target.closest("[data-rate]");
+  if(rb){const r=rows.find(x=>x.id===openId),v=r&&r.rating===rb.dataset.rate?"":rb.dataset.rate,fb=$("fb");
+    change("board_rate",{p_id:openId,p_rating:v,p_feedback:fb?fb.value:""},{rating:v||null});return}
+  if(e.target.id==="retire"){const id=openId;dlg.close();change("board_move",{p_id:id,p_status:"Retired",p_order:null},{status:"Retired"});say("Taken off the board. It's still kept in Atlas.")}
+});
+dlg.addEventListener("close",()=>{if(!dlg.open)openId=null});
+dlg.addEventListener("change",e=>{
+  if(!openId)return;const t=e.target;
+  if(t.matches(".chk input"))change("board_check",{p_id:openId,p_step:+t.dataset.i,p_done:t.checked},{checks:{...(rows.find(x=>x.id===openId)||{}).checks,["c"+t.dataset.i]:t.checked}});
+  if(t.id==="notes")change("board_note",{p_id:openId,p_notes:t.value.slice(0,4000)},{notes:t.value});
+  if(t.id==="fb"){const r=rows.find(x=>x.id===openId);change("board_rate",{p_id:openId,p_rating:r&&r.rating||"",p_feedback:t.value.slice(0,4000)},{feedback:t.value})}
+});
+
+async function load(quiet){
+  try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");if(!quiet)msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen()}
+  catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
+}
+function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("login").style.display="block";if(dlg.open)dlg.close()}
+async function start(){
+  $("login").style.display="none";msg.textContent="Loading scripts…";
+  try{me=await rpc("board_me")}
+  catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work. Check it and try again."}else{msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
+  $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";
+  await load();
+}
+$("loginForm").addEventListener("submit",e=>{e.preventDefault();key=$("keyIn").value.trim();$("loginErr").textContent="";try{localStorage.setItem("astroBoardKey",key)}catch{}$("keyIn").value="";start()});
+$("out").addEventListener("click",signOut);
+setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true)},15000);
+document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
+if(key)start();else signOut();
+}
+</script>
+</body>
+</html>
