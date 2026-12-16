@@ -5,80 +5,91 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Astro ad scripts</title>
+<meta name="theme-color" content="#1A1A1A">
+<meta name="apple-mobile-web-app-title" content="Astro Scripts">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Montserrat:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#eef0f2,#111213);--col:light-dark(#e2e5e8,#1a1c1e);--card:light-dark(#fff,#232629);--ink:light-dark(#1a1a1a,#f1f2f3);--mute:light-dark(#5d6368,#a3a9ae);--line:light-dark(#d3d7db,#33373b);--red:#b3312c;--blue:#a9d6e5;--top:#1a1a1a}
+:root{color-scheme:light;--bg:#F4ECDD;--col:#EADFCB;--card:#FBF7EF;--ink:#1A1A1A;--mute:#6b6660;--red:#C8232A;--star:#55B8DA;--sky:#A9D6E5;--moon:#C9CDD1;--top:#1A1A1A}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
-header{background:var(--top);color:#fff;padding:20px}
-header>div{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-h1{margin:0;font-size:clamp(30px,5vw,44px);line-height:1.05;font-weight:800}
-h1 b{color:var(--red)}
-header p{margin:8px 0 0;color:#c9cdd1;max-width:62ch;font-size:15px}
-#who{color:#c9cdd1;font-size:14px;display:none;align-items:center;gap:10px}
-#who button{background:none;border:1px solid #555;color:#fff;border-radius:8px;min-height:36px;padding:0 12px;font:600 13px Montserrat,sans-serif;cursor:pointer}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+header{background:var(--top);color:var(--bg);padding:16px 20px 18px;border-bottom:4px solid var(--red)}
+header>div{max-width:1500px;margin:0 auto;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.brand img{height:64px;width:auto;display:block}
+h1{margin:0;font:400 clamp(28px,4.5vw,40px)/1 "Bowlby One",sans-serif;color:var(--bg)}
+header p{margin:6px 0 0;color:var(--moon);max-width:60ch;font-size:14px}
+#who{color:var(--moon);font-size:14px;font-weight:600;display:none;align-items:center;gap:10px}
+#who button{background:none;border:2px solid var(--moon);color:var(--bg);border-radius:999px;min-height:36px;padding:0 14px;font:700 13px Montserrat,sans-serif;cursor:pointer}
 #msg{max-width:1500px;margin:12px auto 0;padding:0 20px;color:var(--mute);font-size:14px;min-height:1em}
-#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:14px;max-width:1500px;margin:0 auto;padding:12px 20px 40px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start}
-.col{background:var(--col);border-radius:14px;padding:12px;scroll-snap-align:start;min-height:200px}
-.col.over{outline:3px solid var(--blue)}
-.col h2{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 12px;font-size:15px;font-weight:700}
-.col h2 span{background:var(--card);border-radius:99px;padding:1px 10px;font-size:13px;color:var(--mute)}
-.list{display:grid;gap:10px}
-.empty{margin:0;padding:22px 8px;text-align:center;color:var(--mute);font-size:13px;border:2px dashed var(--line);border-radius:10px}
-.card{background:var(--card);border-radius:12px;padding:12px 14px;cursor:pointer;box-shadow:0 1px 2px rgb(0 0 0/.08);border:1px solid var(--line)}
-.card:hover{border-color:var(--mute)}.card:focus-visible{outline:3px solid var(--blue)}
+#board{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(260px,1fr);gap:16px;max-width:1500px;margin:0 auto;padding:12px 20px 24px;overflow-x:auto;scroll-snap-type:x mandatory;align-items:start}
+.col{background:var(--col);border-radius:14px;padding:12px 12px 16px;scroll-snap-align:start;min-height:200px}
+.col.over{outline:3px solid var(--star);outline-offset:2px}
+.col h2{display:flex;justify-content:space-between;align-items:center;margin:2px 4px 14px;font:400 16px/1.2 "Bowlby One",sans-serif}
+.col h2 span{background:var(--red);color:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:0 9px;font:700 13px/1.6 Montserrat,sans-serif}
+.list{display:grid;gap:14px}
+.empty{margin:0;padding:22px 8px;text-align:center;color:var(--mute);font-size:13px;border:2px dashed #c9bda6;border-radius:10px}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:12px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--red);margin:0 4px 0 0;transition:transform .12s,box-shadow .12s}
+.card:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--red)}.card:focus-visible{outline:3px solid var(--star);outline-offset:3px}
 .card.drag{opacity:.4}
-.top{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--mute);font-weight:600}
-.flag{background:var(--red);color:#fff;border-radius:6px;padding:1px 8px}
-.flag.scout{background:#2c5f73}
-.card h3{margin:6px 0 8px;font-size:17px;line-height:1.25;font-weight:700}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px;color:var(--mute);font-weight:700}
+.flag{background:var(--red);color:var(--bg);border:2px solid var(--ink);border-radius:999px;padding:1px 10px 0;font:400 11px/1.5 "Bowlby One",sans-serif;letter-spacing:.03em}
+.flag.scout{background:var(--star);color:var(--ink)}
+.card h3{margin:8px 0;font:400 17px/1.2 "Bowlby One",sans-serif}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips span{background:var(--bg);border-radius:6px;padding:2px 8px;font-size:13px}
-.cell{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--mute)}
-.cell i{width:10px;height:10px;border-radius:50%;flex:none}
-.res{margin-top:8px;font-size:13px;font-weight:600}
+.chips span{background:var(--bg);border:1.5px solid var(--moon);border-radius:999px;padding:1px 10px;font-size:13px;font-weight:600}
+.cell{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px;color:var(--mute);font-weight:600}
+.cell i{width:10px;height:10px;border-radius:50%;flex:none;border:1.5px solid var(--ink)}
+.res{margin-top:8px;font-size:13px;font-weight:700}
 .by{margin-top:6px;font-size:12px;color:var(--mute)}
-.prog{margin-top:10px;height:6px;background:var(--bg);border-radius:9px;overflow:hidden}.prog b{display:block;height:100%;background:var(--red)}
-dialog{width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;padding:0;border:0;background:var(--bg);color:var(--ink)}
-dialog::backdrop{background:rgb(0 0 0/.5)}
-.dh{position:sticky;top:0;background:var(--top);color:#fff;padding:18px 20px;display:flex;gap:12px;align-items:start;z-index:1}
-.dh>div{flex:1}.dh small{color:#c9cdd1;font-weight:600}
-.dh h2{margin:2px 0 8px;font-size:clamp(22px,4vw,30px);line-height:1.1}
-.dh .chips span{background:#2c2f33;color:#fff}
-.x{background:none;border:2px solid #555;color:#fff;border-radius:10px;width:44px;height:44px;font-size:22px;cursor:pointer;flex:none}
-.db{padding:18px 20px 40px;display:grid;gap:16px}
-.box{background:var(--card);border-radius:12px;padding:16px 18px;border:1px solid var(--line)}
-.box h3{margin:0 0 10px;font-size:16px}
+.prog{margin-top:10px;height:8px;background:var(--moon);border-radius:9px;overflow:hidden;border:1.5px solid var(--ink)}.prog b{display:block;height:100%;background:var(--red)}
+dialog{width:min(720px,100vw);max-width:100vw;max-height:100dvh;height:100dvh;margin:0 0 0 auto;padding:0;border:0;border-left:4px solid var(--red);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(26 26 26/.55)}
+.dh{position:sticky;top:0;background:var(--top);color:var(--bg);padding:18px 20px;display:flex;gap:12px;align-items:start;z-index:1}
+.dh>div{flex:1}.dh small{color:var(--moon);font-weight:700}
+.dh h2{margin:4px 0 10px;font:400 clamp(22px,4vw,30px)/1.1 "Bowlby One",sans-serif}
+.dh .chips span{background:#2c2f33;color:var(--bg);border-color:#45494e}
+.x{background:var(--red);border:2px solid var(--bg);color:var(--bg);border-radius:50%;width:44px;height:44px;font-size:22px;line-height:1;cursor:pointer;flex:none}
+.db{padding:20px 24px 40px 20px;display:grid;gap:18px}
+.box{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:16px 18px;box-shadow:4px 4px 0 var(--star)}
+.box h3{margin:0 0 10px;font:400 17px/1.2 "Bowlby One",sans-serif;color:var(--red)}
 .box p{margin:0}
-.heads{border-color:var(--red);background:light-dark(#fbeceb,#2a1a19)}
+.heads{background:#fbe4e2;box-shadow:4px 4px 0 var(--red)}
+.heads h3{color:var(--ink)}
 .say ol{margin:0;padding-left:22px;display:grid;gap:8px}
 .say li,.say p{font-size:18px;line-height:1.45}
-.lab{display:block;font-size:13px;color:var(--mute);font-weight:700;margin:14px 0 4px}
+.lab{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);font-weight:700;margin:16px 0 4px}
 .lab:first-of-type{margin-top:0}
 .steps{margin:0;padding-left:22px;display:grid;gap:6px}
 .chk label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
 .chk input{width:22px;height:22px;accent-color:var(--red);flex:none}
-textarea,input[type=password]{width:100%;font:16px/1.5 Montserrat,sans-serif;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea,input[type=password]{width:100%;font:500 16px/1.5 Montserrat,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
 textarea{min-height:96px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btns button,.go{font:600 15px Montserrat,sans-serif;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
-.btns button.on,.go{background:var(--red);border-color:var(--red);color:#fff}
-.btns button:disabled{opacity:.45;cursor:not-allowed}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btns button{font:700 14px Montserrat,sans-serif;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.btns button.on,.go{background:var(--red);border:2px solid var(--ink);color:var(--bg);box-shadow:3px 3px 0 var(--ink)}
+.go{font:400 16px "Bowlby One",sans-serif;min-height:48px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
+.btns button:disabled{opacity:.4;cursor:not-allowed}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
-.ghost{background:none;border:0;color:var(--red);font:600 14px Montserrat,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
-button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-#login{max-width:440px;margin:48px auto;padding:0 20px;display:none}
+.ghost{background:none;border:0;color:var(--red);font:700 14px Montserrat,sans-serif;cursor:pointer;padding:10px 0 0;min-height:44px;text-decoration:underline}
+button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+#login{max-width:440px;margin:48px auto;display:none;box-shadow:5px 5px 0 var(--red)}
+#login h3{color:var(--ink);font-size:22px}
 #login form{display:grid;gap:12px}
-#login .err{color:var(--red);font-weight:600;min-height:1.5em;margin:0}
-#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:#fff;padding:10px 16px;border-radius:10px;font-size:14px;display:none;max-width:90vw;z-index:9}
-@media(max-width:700px){#board{grid-auto-columns:85vw}}
+#login label{font-weight:600}
+#login .err{color:var(--red);font-weight:700;min-height:1.5em;margin:0}
+footer{text-align:center;padding:4px 20px 36px;font:400 24px "Yellowtail",cursive;color:var(--red)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:var(--bg);border:2px solid var(--red);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;display:none;max-width:90vw;z-index:9}
+@media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}}
+@media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <header><div>
-<div><h1>Astro <b>ad scripts</b></h1>
-<p>Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it.</p></div>
+<div class="brand"><img src="logo-dark.png" alt="Astro Painting Co." width="171" height="64"><div><h1>Ad scripts</h1>
+<p>Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it.</p></div></div>
 <div id="who"><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
 </div></header>
 <section id="login" class="box">
@@ -92,6 +103,7 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 </section>
 <p id="msg"></p>
 <main id="board"></main>
+<footer>Out of this world</footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script>
