@@ -144,7 +144,8 @@ const pl=(n,w)=>`${n} ${w}${n==1?"":"s"}`;
 const money=n=>n==null?"":"$"+Math.round(Number(n)).toLocaleString();
 const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
 const lvl=r=>`${LEVEL[r.level]||""}${r.want?" · "+r.want:""}`;
-const results=r=>r.results?`${money(r.results.spend)} spent · ${pl(r.results.leads??0,"lead")} · ${r.results.booked_jobs??0} booked`:"";
+const hasRes=r=>!!r.results&&(Number(r.results.spend)>0||Number(r.results.leads)>0);
+const results=r=>hasRes(r)?`${money(r.results.spend)} spent · ${pl(r.results.leads??0,"lead")} · ${r.results.booked_jobs??0} booked`:"";
 
 function card(r){
   const n=done(r),tag=r.priority?`<span class="flag">${esc(r.priority)}</span>`:r.source==="scout"?`<span class="flag scout">Ad Scout</span>`:"<span></span>";
@@ -153,7 +154,7 @@ function card(r){
 <h3>${esc(r.title)}</h3>
 <div class="chips">${[r.who,r.format,r.length].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div>
 ${r.level||r.want?`<div class="cell"><i style="background:${WANT[r.want]||"#888"}"></i>${esc(lvl(r))}</div>`:""}
-${r.results?`<div class="res">${esc(results(r))}</div>`:""}
+${hasRes(r)?`<div class="res">${esc(results(r))}</div>`:""}
 ${r.rating?`<div class="by">Luke: ${esc(r.rating)}</div>`:""}
 ${n?`<div class="prog" title="${n} of ${CHECK.length} checklist steps done"><b style="width:${n/CHECK.length*100}%"></b></div>`:""}
 ${r.updated_by?`<div class="by">${esc(r.updated_by)}, ${esc(ago(r.updated_at))}</div>`:""}
@@ -172,7 +173,7 @@ function detail(r){
 <button class="x" id="close" type="button" aria-label="Close">×</button></div>
 <div class="db">
 ${r.heads?`<div class="box heads"><h3>Heads up</h3><p>${esc(r.heads)}</p></div>`:""}
-${r.results?`<div class="box"><h3>How it's doing</h3><p>${esc(results(r))}${r.results.cost_per_lead?` · ${esc(money(r.results.cost_per_lead))} a lead`:""}</p></div>`:""}
+${hasRes(r)?`<div class="box"><h3>How it's doing</h3><p>${esc(results(r))}${r.results.cost_per_lead?` · ${esc(money(r.results.cost_per_lead))} a lead`:""}</p></div>`:""}
 ${k==="launch"&&r.code?`<div class="box heads"><h3>When you upload it to Meta</h3><p>Start the ad name with <b>${esc(r.code)} |</b> (for example: ${esc(r.code)} | ${esc(lvl(r).replace(" · "," | "))} | ${esc(r.who||"Name")} ${esc(r.area||"Area")}). Then this card moves to Live by itself and shows its results.</p></div>`:""}
 <div class="box say"><h3>${run?"What it says":"Say this"}</h3>
 ${arr(r.hooks).length?`<span class="lab">${run?"Opening line":"Opening line (film all 3, we test which works)"}</span><ol>${arr(r.hooks).map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:""}
