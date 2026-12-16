@@ -375,7 +375,7 @@ function renderWeek(){
   const wk=ads.filter(a=>a.win==="7d"&&Number(a.spend)>0).sort((a,b)=>b.spend-a.spend);
   const wlife=Object.fromEntries(wants.filter(a=>a.win==="lifetime").map(a=>[a.want,a]));
   const wwk=wants.filter(a=>a.win==="7d"&&Number(a.spend)>0).sort((a,b)=>b.spend-a.spend);
-  const est=wk.reduce((n,a)=>n+(Number(a.estimates)||0),0);
+  const est=r.funnel&&r.funnel["7d"]?n0(r.funnel["7d"].estimates):wk.reduce((n,a)=>n+(Number(a.estimates)||0),0);
   const byCode=Object.fromEntries(rows.filter(x=>x.code).map(x=>[x.code,x]));
   const moves=arr(r.report&&r.report.moves).map(m=>typeof m==="string"?m:m.move).filter(Boolean);
   const fresh=f.ok===false||arr(f.problems).length?`<p class="warn">Heads up: ${esc(arr(f.problems).join(" ")||"the numbers may be out of date.")}</p>`:"";
@@ -384,7 +384,7 @@ function renderWeek(){
 <div class="kpis">
 <div class="kpi"><span>Spent</span><b>${money(w.spend||0)}</b><small>${w.prev_spend!=null?esc(pct(w.spend_change_pct))+" from "+money(w.prev_spend):""}</small></div>
 <div class="kpi"><span>Leads</span><b>${w.leads??0}</b><small>${w.cpl?money(w.cpl)+" each":"no leads yet"}${w.prev_leads!=null?" · "+w.prev_leads+" the week before":""}</small></div>
-<div class="kpi"><span>Estimates</span><b>${est}</b><small>from this week's ads</small></div>
+<div class="kpi"><span>Estimates</span><b>${est}</b><small>from this week's leads</small></div>
 <div class="kpi"><span>Jobs booked</span><b>${w.booked??0}</b><small>${w.prev_booked!=null?w.prev_booked+" the week before":""}</small></div>
 </div>
 <h2 class="sec">Do this week</h2>
@@ -406,6 +406,11 @@ function renderPerf(){
   const wlife=Object.fromEntries(wants.filter(a=>a.win==="lifetime").map(a=>[a.want,a]));
   const list=ads.filter(a=>a.win===W&&n0(a.spend)>0).sort((a,b)=>b.spend-a.spend);
   const est={};list.forEach(a=>{est[a.want]=(est[a.want]||0)+n0(a.estimates)});
+  wants.filter(a=>a.win===W&&a.estimates!=null).forEach(a=>{est[a.want]=n0(a.estimates)});
+  // All time: a job is credited to the ad its lead came from, for good (Luke 12/16), so CAC = spend / those jobs.
+  const bk=a=>all&&a.booked_all!=null?n0(a.booked_all):n0(a.booked);
+  const cacOf=a=>all?(bk(a)>0?n0(a.spend)/bk(a):null):a.cac;
+  const fn=(r.funnel||{})[W]||{};
   const angles=wants.filter(a=>a.win===W&&n0(a.spend)>0).sort((a,b)=>b.spend-a.spend);
   const byCode=Object.fromEntries(rows.filter(x=>x.code).map(x=>[x.code,x]));
   const cells=(sp,ld,es,bk,cac)=>`<td>${money(sp)}</td><td>${n0(ld)}</td><td>${per(sp,ld)}</td><td>${n0(es)}</td><td>${per(sp,es)}</td><td>${n0(bk)}</td><td>${rate(bk,es)}</td><td>${cac!=null?money(cac):"-"}</td>`;
@@ -415,13 +420,14 @@ function renderPerf(){
 <button type="button" data-win="7d" aria-pressed="${!all}">This week</button><button type="button" data-win="lifetime" aria-pressed="${all}">All time</button></div>
 <h2 class="sec">By angle</h2><p class="sub">What the viewer wants. ${all?"Every dollar since the first ad ran.":"The last 7 days."} The read is always all-time.</p>
 <div class="tbl"><table><thead><tr><th>Angle</th>${head}<th class="l">Read</th></tr></thead><tbody>
-${angles.map(a=>`<tr><td>${dot(a.want)}${esc(a.want)}</td>${cells(a.spend,a.leads,est[a.want],a.booked,a.cac)}<td class="l">${vd(verdict(wlife[a.want]))}</td></tr>`).join("")||`<tr><td colspan="10">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
+${angles.map(a=>`<tr><td>${dot(a.want)}${esc(a.want)}</td>${cells(a.spend,a.leads,est[a.want],bk(a),cacOf(a))}<td class="l">${vd(verdict(wlife[a.want]))}</td></tr>`).join("")||`<tr><td colspan="10">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
 </tbody></table></div>
+${n0(fn.untraced_leads)?`<p class="note">${pl(n0(fn.untraced_leads),"lead")} ${all?"so far":"this week"} came in without an ad attached in GHL${n0(fn.untraced_estimates)||n0(fn.untraced_booked)?`, with ${pl(n0(fn.untraced_estimates),"estimate")} and ${pl(n0(fn.untraced_booked),"booked job")}`:""}. They can't be credited to an angle, so they're not in this table.</p>`:""}
 <h2 class="sec">By ad</h2><p class="sub">${all?"Every ad that has spent money, killed ones included.":"Ads that spent money this week."} Biggest spend first. Tap an ad to open its card.</p>
 <div class="tbl"><table><thead><tr><th>Ad</th><th class="l">What it is</th>${head}<th class="l">Verdict</th></tr></thead><tbody>
-${list.map(a=>{const L=life[a.id]||{},c=byCode[a.id],off=all&&!n0(a.active);return `<tr class="${c?"open":""}" ${c?`data-open="${esc(c.id)}" tabindex="0"`:""}><td><b>${esc(a.id.replace(/^[A-Z]+-/,""))}</b>${off?' <span class="off">Off</span>':""}</td><td class="t">${esc(a.title||"")}</td>${cells(a.spend,a.leads,a.estimates,a.booked,a.cac)}<td class="l">${vd(verdict(L,all?L:a))}</td></tr>`}).join("")||`<tr><td colspan="11">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
+${list.map(a=>{const L=life[a.id]||{},c=byCode[a.id],off=all&&!n0(a.active);return `<tr class="${c?"open":""}" ${c?`data-open="${esc(c.id)}" tabindex="0"`:""}><td><b>${esc(a.id.replace(/^[A-Z]+-/,""))}</b>${off?' <span class="off">Off</span>':""}</td><td class="t">${esc(a.title||"")}</td>${cells(a.spend,a.leads,a.estimates,bk(a),cacOf(a))}<td class="l">${vd(verdict(L,all?L:a))}</td></tr>`}).join("")||`<tr><td colspan="11">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
 </tbody></table></div>
-<p class="note">Per lead, per estimate and CAC are spend divided by leads, estimates and booked jobs. Estimate to booked is the share of estimates that became jobs. ${all?"":"This week's CAC is only this week's spend and jobs, so it is often blank; tap All time for the real one. "}The verdict is always all-time. "Too early" and "Barely shown" mean not enough data yet, not a loser. Atlas only reads results and recommends; you decide.</p>`;
+<p class="note">Per lead, per estimate and CAC are spend divided by leads, estimates and booked jobs. Estimate to booked is the share of estimates that became jobs. A job counts once it reaches Scheduled/Booked, Review Collection or Cycle Complete (or is marked Won), and it stays credited to the ad and angle it came from for good. ${all?"":"This week's CAC is only this week's spend and jobs, so it is often blank; tap All time for the real one. "}The verdict is always all-time. "Too early" and "Barely shown" mean not enough data yet, not a loser. Atlas only reads results and recommends; you decide.</p>`;
 }
 $("v-week").addEventListener("click",e=>{const b=e.target.closest("[data-win]");if(b){perfWin=b.dataset.win;renderPerf()}});
 $("v-week").addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)});
