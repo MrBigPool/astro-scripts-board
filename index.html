@@ -116,7 +116,7 @@ const COLS=[
   {k:"filmed",n:"Filmed, needs edit",st:["Filmed"],to:"Filmed"},
   {k:"launch",n:"Ready to launch",st:["Edited"],to:"Edited"},
   {k:"live",n:"Live",st:["Live"],to:"Live"},
-  {k:"paused",n:"Paused",st:["Paused"],to:"Paused"}];
+  {k:"paused",n:"Killed",st:["Paused"],to:"Paused"}];
 const CHECK=["Read it out loud once","Phone on Do Not Disturb, lens wiped, filming vertical","Film all 3 openings","Get every shot on the list","Upload the clips to the shared folder","Move this card to Filmed, needs edit"];
 const RATINGS=["Love it","Good","Needs work","Not for us"];
 const WANT={Money:"#2e8b57",Safety:"#d98c1f",Family:"#c2477a",Comfort:"#6aa9c4",Pride:"#7b5cc4",Ease:"#3b82c4",Trust:"#555",Clean:"#47b39d"};
@@ -184,7 +184,7 @@ ${run?"":`<div class="box chk"><h3>Checklist</h3>${CHECK.map((c,i)=>`<label><inp
 <div class="box"><h3>Notes</h3><textarea id="notes" placeholder="Anything the team should know: where the clips are, what to fix…">${esc(r.notes)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>
 <div class="box"><h3>Move to</h3><div class="btns">${moveBtns}</div>
 ${!isOwner()&&pre?`<div class="hint">Only Luke moves a script to Ready to film.</div>`:""}
-${run&&r.code?`<div class="hint">Meta moves this card: Live while the ad runs, Paused when it is turned off (updates each morning).</div>`:""}
+${run&&r.code?`<div class="hint">Meta moves this card: Live while the ad runs, Killed when it is turned off (updates each morning).</div>`:""}
 ${isOwner()?`<button class="ghost" type="button" id="retire">Take it off the board</button>`:""}</div>
 ${isOwner()?`<div class="box"><h3>Your rating (the Ad Scout learns from it)</h3><div class="btns" id="rate">${RATINGS.map(x=>`<button type="button" data-rate="${x}" class="${r.rating===x?"on":""}">${x}</button>`).join("")}</div>
 <span class="lab">Why (optional)</span><textarea id="fb" placeholder="What to do more or less of next time">${esc(r.feedback)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>`
