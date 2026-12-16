@@ -140,10 +140,11 @@ const colOf=r=>(COLS.find(c=>c.st.includes(r.status))||COLS[0]).k;
 const ord=r=>typeof r.order==="number"?r.order:1e9;
 const inCol=k=>rows.filter(r=>colOf(r)===k).sort((a,b)=>ord(a)-ord(b)||String(a.title).localeCompare(b.title));
 const done=r=>CHECK.filter((_,i)=>r.checks&&r.checks["c"+i]).length;
+const pl=(n,w)=>`${n} ${w}${n==1?"":"s"}`;
 const money=n=>n==null?"":"$"+Math.round(Number(n)).toLocaleString();
 const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
 const lvl=r=>`${LEVEL[r.level]||""}${r.want?" · "+r.want:""}`;
-const results=r=>r.results?`${money(r.results.spend)} spent · ${r.results.leads??0} leads · ${r.results.booked_jobs??0} booked`:"";
+const results=r=>r.results?`${money(r.results.spend)} spent · ${pl(r.results.leads??0,"lead")} · ${r.results.booked_jobs??0} booked`:"";
 
 function card(r){
   const n=done(r),tag=r.priority?`<span class="flag">${esc(r.priority)}</span>`:r.source==="scout"?`<span class="flag scout">Ad Scout</span>`:"<span></span>";
@@ -164,7 +165,7 @@ function render(){
 }
 
 function detail(r){
-  const k=colOf(r),pre=k==="luke";
+  const k=colOf(r),pre=k==="luke",run=k==="live"||k==="paused";
   const moveBtns=COLS.map(c=>{const lock=!isOwner()&&c.k==="ready"&&pre;return `<button type="button" data-to="${c.k}" class="${c.k===k?"on":""}" ${lock?"disabled":""}>${c.n}</button>`}).join("");
   return `<div class="dh"><div><small>${esc(r.code||(r.source==="scout"?"Ad Scout, "+(r.run_date||""):""))}</small><h2>${esc(r.title)}</h2>
 <div class="chips">${[r.who,r.area,r.format,r.length,lvl(r)].filter(Boolean).map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
@@ -172,15 +173,17 @@ function detail(r){
 <div class="db">
 ${r.heads?`<div class="box heads"><h3>Heads up</h3><p>${esc(r.heads)}</p></div>`:""}
 ${r.results?`<div class="box"><h3>How it's doing</h3><p>${esc(results(r))}${r.results.cost_per_lead?` · ${esc(money(r.results.cost_per_lead))} a lead`:""}</p></div>`:""}
-<div class="box say"><h3>Say this</h3>
-${arr(r.hooks).length?`<span class="lab">Opening line (film all 3, we test which works)</span><ol>${arr(r.hooks).map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:""}
+${k==="launch"&&r.code?`<div class="box heads"><h3>When you upload it to Meta</h3><p>Start the ad name with <b>${esc(r.code)} |</b> (for example: ${esc(r.code)} | ${esc(lvl(r).replace(" · "," | "))} | ${esc(r.who||"Name")} ${esc(r.area||"Area")}). Then this card moves to Live by itself and shows its results.</p></div>`:""}
+<div class="box say"><h3>${run?"What it says":"Say this"}</h3>
+${arr(r.hooks).length?`<span class="lab">${run?"Opening line":"Opening line (film all 3, we test which works)"}</span><ol>${arr(r.hooks).map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:""}
 ${r.body?`<span class="lab">Then</span><p>${esc(r.body)}</p>`:""}
 ${r.close?`<span class="lab">Close</span><p>${esc(r.close)}</p>`:""}</div>
 ${arr(r.steps).length?`<div class="box"><h3>How to film it</h3><ol class="steps">${arr(r.steps).map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>`:""}
-<div class="box chk"><h3>Checklist</h3>${CHECK.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${r.checks&&r.checks["c"+i]?"checked":""}> ${esc(c)}</label>`).join("")}</div>
+${run?"":`<div class="box chk"><h3>Checklist</h3>${CHECK.map((c,i)=>`<label><input type="checkbox" data-i="${i}" ${r.checks&&r.checks["c"+i]?"checked":""}> ${esc(c)}</label>`).join("")}</div>`}
 <div class="box"><h3>Notes</h3><textarea id="notes" placeholder="Anything the team should know: where the clips are, what to fix…">${esc(r.notes)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>
 <div class="box"><h3>Move to</h3><div class="btns">${moveBtns}</div>
 ${!isOwner()&&pre?`<div class="hint">Only Luke moves a script to Ready to film.</div>`:""}
+${run&&r.code?`<div class="hint">Meta moves this card: Live while the ad runs, Paused when it is turned off (updates each morning).</div>`:""}
 ${isOwner()?`<button class="ghost" type="button" id="retire">Take it off the board</button>`:""}</div>
 ${isOwner()?`<div class="box"><h3>Your rating (the Ad Scout learns from it)</h3><div class="btns" id="rate">${RATINGS.map(x=>`<button type="button" data-rate="${x}" class="${r.rating===x?"on":""}">${x}</button>`).join("")}</div>
 <span class="lab">Why (optional)</span><textarea id="fb" placeholder="What to do more or less of next time">${esc(r.feedback)}</textarea><div class="hint">Saves when you tap outside the box.</div></div>`
