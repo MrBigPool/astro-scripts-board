@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Astro ad scripts</title>
+<title>Atlas · Astro Painting</title>
 <meta name="theme-color" content="#1A1A1A">
 <meta name="apple-mobile-web-app-title" content="Astro Scripts">
 <link rel="icon" type="image/png" href="favicon.png">
@@ -83,16 +83,65 @@ button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px soli
 #login .err{color:var(--red);font-weight:700;min-height:1.5em;margin:0}
 footer{text-align:center;padding:4px 20px 36px;font:400 24px "Yellowtail",cursive;color:var(--red)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--top);color:var(--bg);border:2px solid var(--red);padding:10px 16px;border-radius:10px;font-size:14px;font-weight:600;display:none;max-width:90vw;z-index:9}
-@media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}}
+nav#tabs{background:var(--top);display:none;justify-content:center;gap:6px;padding:0 12px 14px;flex-wrap:wrap}
+nav#tabs a{color:var(--moon);text-decoration:none;font:700 14px Montserrat,sans-serif;padding:9px 16px;border-radius:999px;border:2px solid #3a3d42;min-height:40px;display:inline-flex;align-items:center}
+nav#tabs a[aria-current=page]{background:var(--red);color:var(--bg);border-color:var(--bg)}
+nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.view{max-width:1100px;margin:0 auto;padding:8px 20px 28px;display:none}
+.view h2.sec{font:400 22px/1.2 "Bowlby One",sans-serif;margin:28px 0 12px}
+.view .sub{color:var(--mute);font-size:14px;margin:-6px 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:16px;margin-top:6px}
+.kpi{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 16px;box-shadow:4px 4px 0 var(--red)}
+.kpi b{display:block;font:400 32px/1.1 "Bowlby One",sans-serif;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);font-weight:700;margin-bottom:4px}
+.kpi small{display:block;color:var(--mute);font-size:13px;margin-top:4px;font-weight:600}
+.moves{margin:0;padding:0;list-style:none;display:grid;gap:12px;counter-reset:m}
+.moves li{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 16px 14px 56px;position:relative;box-shadow:4px 4px 0 var(--star);font-size:17px;line-height:1.45;counter-increment:m}
+.moves li::before{content:counter(m);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--bg);border:2px solid var(--ink);font:400 15px/26px "Bowlby One",sans-serif;text-align:center}
+.tbl{overflow-x:auto;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--red)}
+.tbl table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+.tbl th{background:var(--top);color:var(--bg);text-align:right;padding:10px 12px;font:700 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.tbl td{text-align:right;padding:10px 12px;border-top:1px solid #e4dccb;white-space:nowrap}
+.tbl th:first-child,.tbl td:first-child,.tbl td.l,.tbl th.l{text-align:left}
+.tbl tr.open{cursor:pointer}.tbl tr.open:hover td{background:#fff}
+.tbl td.t{white-space:normal;min-width:180px;color:var(--mute);text-align:left}
+.vd{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:12px;border:1.5px solid var(--ink);background:var(--bg)}
+.vd.good{background:#dff0e6}.vd.bad{background:#fbe4e2}
+.chart{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 12px 8px;box-shadow:4px 4px 0 var(--star)}
+.chart svg{display:block;width:100%;height:auto}
+.note{color:var(--mute);font-size:13px;margin-top:14px}
+.warn{background:#fbe4e2;border:2px solid var(--ink);border-radius:10px;padding:10px 14px;font-weight:600;margin-top:12px}
+.grid{overflow-x:auto;padding-bottom:6px}
+.grid table{border-collapse:separate;border-spacing:6px;min-width:760px}
+.grid th{font:700 12px Montserrat,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:4px;text-align:center}
+.grid th.lv{text-align:left;white-space:nowrap;padding-right:8px;font-size:12px}
+.grid th i{display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);margin-right:5px;vertical-align:-1px}
+.grid td{background:var(--card);border:2px solid var(--ink);border-radius:10px;vertical-align:top;padding:8px;width:12%;min-height:70px;height:84px}
+.grid td.empty{background:transparent;border:2px dashed #c9bda6}
+.grid td .sum{font-size:11px;color:var(--mute);font-weight:700;margin-top:6px}
+.chip{display:inline-block;margin:2px;padding:2px 8px;border-radius:999px;font:700 12px Montserrat,sans-serif;border:2px solid var(--ink);cursor:pointer;background:var(--bg);color:var(--ink)}
+.chip.live{background:var(--red);color:var(--bg)}
+.chip.work{background:var(--sky)}
+.chip.dead{background:var(--moon);color:#555;text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:600;margin:6px 0 12px}
+.legend .chip{cursor:default}
+#howFrame{width:100%;height:80vh;border:2px solid var(--ink);border-radius:10px;background:#fff}
+@media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}.kpi b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
 <body>
 <header><div>
-<div class="brand"><img src="logo-dark.png" alt="Astro Painting Co." width="171" height="64"><div><h1>Ad scripts</h1>
-<p>Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it.</p></div></div>
+<div class="brand"><img src="logo-dark.png" alt="Astro Painting Co." width="171" height="64"><div><h1 id="title">Atlas</h1>
+<p id="lede">Your ads, your scripts and what to do next, in one place.</p></div></div>
 <div id="who"><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
 </div></header>
+<nav id="tabs" aria-label="Atlas">
+<a href="#week" data-tab="week">This week</a>
+<a href="#scripts" data-tab="scripts">Scripts</a>
+<a href="#grid" data-tab="grid">Grid</a>
+<a href="#how" data-tab="how">How Atlas works</a>
+</nav>
 <section id="login" class="box">
 <h3>Sign in</h3>
 <form id="loginForm">
@@ -103,7 +152,10 @@ footer{text-align:center;padding:4px 20px 36px;font:400 24px "Yellowtail",cursiv
 </form>
 </section>
 <p id="msg"></p>
-<main id="board"></main>
+<section class="view" id="v-week"></section>
+<main id="board" class="view-board"></main>
+<section class="view" id="v-grid"></section>
+<section class="view" id="v-how"><iframe id="howFrame" title="How Atlas works" sandbox="allow-scripts allow-popups"></iframe></section>
 <footer>Out of this world</footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
@@ -142,7 +194,7 @@ const ord=r=>typeof r.order==="number"?r.order:1e9;
 const inCol=k=>rows.filter(r=>colOf(r)===k).sort((a,b)=>ord(a)-ord(b)||String(a.title).localeCompare(b.title));
 const done=r=>CHECK.filter((_,i)=>r.checks&&r.checks["c"+i]).length;
 const pl=(n,w)=>`${n} ${w}${n==1?"":"s"}`;
-const money=n=>n==null?"":"$"+Math.round(Number(n)).toLocaleString();
+const money=n=>n==null?"":Number(n)>0&&Number(n)<1?"under $1":"$"+Math.round(Number(n)).toLocaleString();
 const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
 const AREA=a=>/croix/i.test(a||"")?"St Croix":/east metro/i.test(a||"")?"East Metro":(a||"");
 const metaName=r=>{const f=r.format||"",w=/^(Luke|Jared|Nathan)$/.test(r.who||"")?r.who:"",
@@ -254,21 +306,136 @@ dlg.addEventListener("change",e=>{
   if(t.id==="fb"){const r=rows.find(x=>x.id===openId);change("board_rate",{p_id:openId,p_rating:r&&r.rating||"",p_feedback:t.value.slice(0,4000)},{feedback:t.value})}
 });
 
+
+// ---------- tabs ----------
+const TABS={week:{t:"This week",l:"What the ads did and what to do next. Numbers update every morning."},
+  scripts:{t:"Scripts",l:"Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it."},
+  grid:{t:"Grid",l:"Every ad and script in its box: what the viewer wants (across) and how ready they are to buy (down)."},
+  how:{t:"How Atlas works",l:"The method behind every ad, script and Monday report."}};
+let tab="week",rep=null,repAt=0,howLoaded=false;
+function show(t){
+  if(!TABS[t])t="week";tab=t;
+  $("title").textContent=TABS[t].t;$("lede").textContent=TABS[t].l;
+  document.querySelectorAll("#tabs a").forEach(a=>{if(a.dataset.tab===t)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  msg.style.display=t==="scripts"?"block":"none";
+  $("v-week").style.display=t==="week"?"block":"none";
+  board.style.display=t==="scripts"?"grid":"none";
+  $("v-grid").style.display=t==="grid"?"block":"none";
+  $("v-how").style.display=t==="how"?"block":"none";
+  if(t==="week"){if(!rep||Date.now()-repAt>6e5)loadReport();else renderWeek()}
+  if(t==="grid")renderGrid();
+  if(t==="how"&&!howLoaded)loadHow();
+}
+const route=()=>{if(me)show((location.hash||"#week").slice(1))};
+window.addEventListener("hashchange",route);
+
+// ---------- This week ----------
+const WANTS=["Money","Safety","Family","Comfort","Pride","Ease","Trust","Clean"];
+const day=d=>new Date(d+"T12:00:00").toLocaleDateString("en-US",{month:"short",day:"numeric"});
+const pct=n=>n==null?"":(n>0?"up ":"down ")+Math.abs(Math.round(n))+"%";
+function verdict(l,w){
+  l=l||{};const rd=(c,sd)=>(c==="emerging"||c==="confident")&&(sd==="better"||sd==="worse")?[sd,c==="confident"?"":" so far"]:[null,""];
+  const [cac,cs]=rd(l.cac_c,l.cac_s);
+  if(cac)return cac==="better"?(cs?"Good so far":"Working"):(cs?"Weak so far":"Not working");
+  const [ld,lsft]=rd(l.cpl_c,l.cpl_s),[bk,bs]=rd(l.book_c,l.book_s);
+  if(ld==="worse"&&!Number(l.leads))return"No leads"+lsft;
+  if(ld&&bk&&ld!==bk)return ld==="better"?"Cheap, few book":"Costly, books well";
+  if(bk)return(bk==="better"?"Books well":"Few book")+bs;
+  if(ld)return(ld==="better"?"Cheap leads":"Costly leads")+lsft;
+  if(w&&w.delivery==="under-delivered")return"Barely shown";
+  return"Too early";
+}
+const vclass=v=>/^(Working|Good so far|Books well|Cheap leads|Cheap, few book)/.test(v)?"good":/^(Not working|Weak so far|No leads|Few book|Costly leads)/.test(v)?"bad":"";
+const vd=v=>`<span class="vd ${vclass(v)}">${esc(v)}</span>`;
+async function loadReport(){
+  const el=$("v-week");if(!rep)el.innerHTML='<p class="note">Loading this week…</p>';
+  try{rep=await rpc("board_report");repAt=Date.now();if(tab==="week")renderWeek()}
+  catch(e){if(e.message==="bad key"){signOut();return}el.innerHTML=`<p class="warn">${esc(e.message||"Can't reach Atlas right now.")}</p>`}
+}
+function chart(daily){
+  const d=arr(daily);if(!d.length)return"";
+  const W=700,H=180,pad=28,bw=(W-pad*2)/d.length,max=Math.max(...d.map(x=>Number(x.spend)||0),1);
+  const bars=d.map((x,i)=>{const h=(Number(x.spend)||0)/max*(H-60),X=pad+i*bw+bw*.15,Y=H-28-h,L=Number(x.leads)||0;
+    return `<g><title>${day(x.date)}: ${money(x.spend)} spent, ${pl(L,"lead")}</title><rect x="${X}" y="${Y}" width="${bw*.7}" height="${h}" rx="4" fill="#C8232A" stroke="#1A1A1A" stroke-width="1.5"/>
+${L?`<circle cx="${X+bw*.35}" cy="${Y-14}" r="10" fill="#55B8DA" stroke="#1A1A1A" stroke-width="1.5"/><text x="${X+bw*.35}" y="${Y-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">${L}</text>`:""}
+<text x="${X+bw*.35}" y="${H-10}" text-anchor="middle" font-size="10" fill="#6b6660">${new Date(x.date+"T12:00:00").getDate()}</text></g>`}).join("");
+  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Spend per day for the last 14 days, with leads">${bars}</svg>
+<div class="legend"><span><i style="display:inline-block;width:12px;height:12px;background:#C8232A;border:1.5px solid #1A1A1A;border-radius:3px;vertical-align:-1px"></i> Spent that day</span><span><i style="display:inline-block;width:12px;height:12px;background:#55B8DA;border:1.5px solid #1A1A1A;border-radius:50%;vertical-align:-1px"></i> Leads that day</span></div></div>`;
+}
+function renderWeek(){
+  const r=rep,el=$("v-week");if(!r)return;
+  const w=r.week||{},f=r.fresh||{},ads=arr(r.ads),wants=arr(r.wants);
+  const life=Object.fromEntries(ads.filter(a=>a.win==="lifetime").map(a=>[a.id,a]));
+  const wk=ads.filter(a=>a.win==="7d"&&Number(a.spend)>0).sort((a,b)=>b.spend-a.spend);
+  const wlife=Object.fromEntries(wants.filter(a=>a.win==="lifetime").map(a=>[a.want,a]));
+  const wwk=wants.filter(a=>a.win==="7d"&&Number(a.spend)>0).sort((a,b)=>b.spend-a.spend);
+  const est=wk.reduce((n,a)=>n+(Number(a.estimates)||0),0);
+  const byCode=Object.fromEntries(rows.filter(x=>x.code).map(x=>[x.code,x]));
+  const moves=arr(r.report&&r.report.moves).map(m=>typeof m==="string"?m:m.move).filter(Boolean);
+  const fresh=f.ok===false||arr(f.problems).length?`<p class="warn">Heads up: ${esc(arr(f.problems).join(" ")||"the numbers may be out of date.")}</p>`:"";
+  el.innerHTML=`<h2 class="sec" style="margin-top:12px">${esc(r.client||"")}, ${w.date_from?esc(day(w.date_from))+" to "+esc(day(w.date_to)):"this week"}</h2>
+<p class="sub">Numbers through ${f.through?esc(day(f.through)):"the latest pull"}. Compared with the 7 days before.</p>${fresh}
+<div class="kpis">
+<div class="kpi"><span>Spent</span><b>${money(w.spend||0)}</b><small>${w.prev_spend!=null?esc(pct(w.spend_change_pct))+" from "+money(w.prev_spend):""}</small></div>
+<div class="kpi"><span>Leads</span><b>${w.leads??0}</b><small>${w.cpl?money(w.cpl)+" each":"no leads yet"}${w.prev_leads!=null?" · "+w.prev_leads+" the week before":""}</small></div>
+<div class="kpi"><span>Estimates</span><b>${est}</b><small>from this week's ads</small></div>
+<div class="kpi"><span>Jobs booked</span><b>${w.booked??0}</b><small>${w.prev_booked!=null?w.prev_booked+" the week before":""}</small></div>
+</div>
+<h2 class="sec">Do this week</h2>
+${moves.length?`<p class="sub">From Atlas's Monday report${r.report&&r.report.week_of?", "+esc(day(r.report.week_of)):""}.</p><ol class="moves">${moves.map(m=>`<li>${esc(m)}</li>`).join("")}</ol>`:'<p class="note">Atlas writes these every Monday morning.</p>'}
+<h2 class="sec">Last 14 days</h2>${chart(r.daily)}
+<h2 class="sec">By angle</h2><p class="sub">What the viewer wants. This week's spend and leads; CAC and the read are all-time.</p>
+<div class="tbl"><table><thead><tr><th>Angle</th><th>Spent</th><th>Leads</th><th>Per lead</th><th>Booked</th><th>CAC</th><th class="l">Read</th></tr></thead><tbody>
+${wwk.map(a=>{const L=wlife[a.want]||{};return `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #1A1A1A;background:${WANT[a.want]||"#888"};margin-right:6px"></i>${esc(a.want)}</td><td>${money(a.spend)}</td><td>${a.leads??0}</td><td>${Number(a.leads)?money(a.cpl):"-"}</td><td>${a.booked??0}</td><td>${L.cac!=null?money(L.cac):"-"}</td><td class="l">${vd(verdict(L))}</td></tr>`}).join("")||'<tr><td colspan="7">Nothing ran this week.</td></tr>'}
+</tbody></table></div>
+<h2 class="sec">By ad</h2><p class="sub">Biggest spend first. Tap an ad to open its card.</p>
+<div class="tbl"><table><thead><tr><th>Ad</th><th class="l">What it is</th><th>Spent</th><th>Leads</th><th>Per lead</th><th>Estimates</th><th>Booked</th><th>CAC</th><th class="l">Verdict</th></tr></thead><tbody>
+${wk.map(a=>{const L=life[a.id]||{},c=byCode[a.id];return `<tr class="${c?"open":""}" ${c?`data-open="${esc(c.id)}" tabindex="0"`:""}><td><b>${esc(a.id.replace(/^[A-Z]+-/,""))}</b></td><td class="t">${esc(a.title||"")}</td><td>${money(a.spend)}</td><td>${a.leads??0}</td><td>${Number(a.leads)?money(a.cpl):"-"}</td><td>${a.estimates??0}</td><td>${a.booked??0}</td><td>${L.cac!=null?money(L.cac):"-"}</td><td class="l">${vd(verdict(L,a))}</td></tr>`}).join("")||'<tr><td colspan="9">Nothing ran this week.</td></tr>'}
+</tbody></table></div>
+<p class="note">This week: spent, leads, estimates, booked. All-time: CAC (spend per booked job) and the verdict. "Too early" and "Barely shown" mean not enough data yet, not a loser. Atlas only reads results and recommends; you decide.</p>`;
+}
+$("v-week").addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)});
+$("v-week").addEventListener("keydown",e=>{if(e.key==="Enter"){const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)}});
+
+// ---------- Grid ----------
+function renderGrid(){
+  const el=$("v-grid"),items=rows.filter(r=>r.level&&r.want);
+  const kind=r=>{const k=colOf(r);return k==="live"?"live":k==="paused"?"dead":"work"};
+  let filled=0,live=0;
+  const body=[1,2,3,4,5].map(L=>`<tr><th class="lv" scope="row">${esc(LEVEL[L])}</th>${WANTS.map(W=>{
+    const its=items.filter(r=>+r.level===L&&r.want===W).sort((a,b)=>({live:0,work:1,dead:2}[kind(a)]-{live:0,work:1,dead:2}[kind(b)]));
+    if(!its.length)return '<td class="empty"></td>';
+    filled++;if(its.some(r=>kind(r)==="live"))live++;
+    const sp=its.reduce((n,r)=>n+(hasRes(r)?Number(r.results.spend)||0:0),0),ld=its.reduce((n,r)=>n+(hasRes(r)?Number(r.results.leads)||0:0),0),bk=its.reduce((n,r)=>n+(hasRes(r)?Number(r.results.booked_jobs)||0:0),0);
+    return `<td>${its.map(r=>`<button type="button" class="chip ${kind(r)}" data-open="${esc(r.id)}" title="${esc(r.title)}">${esc((r.code||"").replace(/^[A-Z]+-/,"")||r.title.slice(0,10))}</button>`).join("")}${sp?`<div class="sum">${money(sp)} · ${pl(ld,"lead")}${bk?" · "+bk+" booked":""}</div>`:""}</td>`}).join("")}</tr>`).join("");
+  el.innerHTML=`<p class="sub" style="margin-top:12px">${filled} of 40 boxes have something in them. ${live} have an ad running now.</p>
+<div class="legend"><span><span class="chip live">002E</span> Running</span><span><span class="chip work">028A</span> In the works</span><span><span class="chip dead">002F</span> Killed</span><span>Money under a box: all-time, for its ads that ran.</span></div>
+<div class="grid"><table><thead><tr><th></th>${WANTS.map(W=>`<th scope="col"><i style="background:${WANT[W]}"></i>${W}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+<p class="note">Across: what the viewer wants. Down: how ready they are to buy, from L1 (not thinking about painting) to L5 (ready for an offer). Empty boxes are angles nobody has tried yet. Tap any ad to open its card.</p>`;
+}
+$("v-grid").addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)});
+
+// ---------- How Atlas works ----------
+async function loadHow(){
+  try{const d=await rpc("board_doc",{p_name:"how"});$("howFrame").srcdoc=d;howLoaded=true}
+  catch(e){$("howFrame").srcdoc='<p style="font-family:sans-serif;padding:20px">This page is not ready yet.</p>'}
+}
+
 async function load(quiet){
-  try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen()}
+  try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";["v-week","v-grid","v-how"].forEach(i=>$(i).style.display="none");rep=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
-  $("login").style.display="none";msg.textContent="Loading scripts…";
+  $("login").style.display="none";msg.textContent="";
   try{me=await rpc("board_me")}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work. Check it and try again."}else{msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
-  $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";
-  await load();
+  $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";$("tabs").style.display="flex";
+  route();await load();
 }
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();key=$("keyIn").value.trim();$("loginErr").textContent="";try{localStorage.setItem("astroBoardKey",key)}catch{}$("keyIn").value="";start()});
 $("out").addEventListener("click",signOut);
-setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true)},15000);
+setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport()},15000);
 document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
 if(key)start();else signOut();
 }
