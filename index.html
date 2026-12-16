@@ -245,7 +245,7 @@ dlg.addEventListener("change",e=>{
 });
 
 async function load(quiet){
-  try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");if(!quiet)msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen()}
+  try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen()}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
 function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("login").style.display="block";if(dlg.open)dlg.close()}
