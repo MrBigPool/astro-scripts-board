@@ -100,11 +100,11 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .moves li::before{content:counter(m);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--red);color:var(--bg);border:2px solid var(--ink);font:400 15px/26px "Bowlby One",sans-serif;text-align:center}
 .tbl{overflow-x:auto;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:4px 4px 0 var(--red)}
 .tbl table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
-.tbl th{background:var(--top);color:var(--bg);text-align:right;padding:10px 12px;font:700 11px Montserrat,sans-serif;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
-.tbl td{text-align:right;padding:10px 12px;border-top:1px solid #e4dccb;white-space:nowrap}
+.tbl th{background:var(--top);color:var(--bg);text-align:right;padding:10px 8px;font:700 10.5px/1.25 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;vertical-align:bottom}
+.tbl td{text-align:right;padding:10px 8px;border-top:1px solid #e4dccb;white-space:nowrap}
 .tbl th:first-child,.tbl td:first-child,.tbl td.l,.tbl th.l{text-align:left}
 .tbl tr.open{cursor:pointer}.tbl tr.open:hover td{background:#fff}
-.tbl td.t{white-space:normal;min-width:180px;color:var(--mute);text-align:left}
+.tbl td.t{white-space:normal;min-width:130px;color:var(--mute);text-align:left}
 .vd{display:inline-block;border-radius:999px;padding:1px 10px;font-weight:700;font-size:12px;border:1.5px solid var(--ink);background:var(--bg)}
 .vd.good{background:#dff0e6}.vd.bad{background:#fbe4e2}
 .chart{background:var(--card);border:2px solid var(--ink);border-radius:10px;padding:14px 12px 8px;box-shadow:4px 4px 0 var(--star)}
@@ -125,6 +125,12 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .chip.dead{background:var(--moon);color:#555;text-decoration:line-through}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;font-weight:600;margin:6px 0 12px}
 .legend .chip{cursor:default}
+.seg{display:inline-flex;margin-top:28px;border:2px solid var(--ink);border-radius:999px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.seg button{font:700 14px Montserrat,sans-serif;padding:10px 20px;min-height:44px;border:0;background:var(--card);color:var(--ink);cursor:pointer}
+.seg button+button{border-left:2px solid var(--ink)}
+.seg button[aria-pressed=true]{background:var(--red);color:var(--bg)}
+.seg button:focus-visible{outline:3px solid var(--star);outline-offset:-3px}
+.off{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--moon);color:#444;font-size:11px;font-weight:700}
 #howFrame{width:100%;height:80vh;border:2px solid var(--ink);border-radius:10px;background:#fff}
 @media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}.kpi b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
@@ -384,16 +390,40 @@ function renderWeek(){
 <h2 class="sec">Do this week</h2>
 ${moves.length?`<p class="sub">From Atlas's Monday report${r.report&&r.report.week_of?", "+esc(day(r.report.week_of)):""}.</p><ol class="moves">${moves.map(m=>`<li>${esc(m)}</li>`).join("")}</ol>`:'<p class="note">Atlas writes these every Monday morning.</p>'}
 <h2 class="sec">Last 14 days</h2>${chart(r.daily)}
-<h2 class="sec">By angle</h2><p class="sub">What the viewer wants. This week's spend and leads; CAC and the read are all-time.</p>
-<div class="tbl"><table><thead><tr><th>Angle</th><th>Spent</th><th>Leads</th><th>Per lead</th><th>Booked</th><th>CAC</th><th class="l">Read</th></tr></thead><tbody>
-${wwk.map(a=>{const L=wlife[a.want]||{};return `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #1A1A1A;background:${WANT[a.want]||"#888"};margin-right:6px"></i>${esc(a.want)}</td><td>${money(a.spend)}</td><td>${a.leads??0}</td><td>${Number(a.leads)?money(a.cpl):"-"}</td><td>${a.booked??0}</td><td>${L.cac!=null?money(L.cac):"-"}</td><td class="l">${vd(verdict(L))}</td></tr>`}).join("")||'<tr><td colspan="7">Nothing ran this week.</td></tr>'}
-</tbody></table></div>
-<h2 class="sec">By ad</h2><p class="sub">Biggest spend first. Tap an ad to open its card.</p>
-<div class="tbl"><table><thead><tr><th>Ad</th><th class="l">What it is</th><th>Spent</th><th>Leads</th><th>Per lead</th><th>Estimates</th><th>Booked</th><th>CAC</th><th class="l">Verdict</th></tr></thead><tbody>
-${wk.map(a=>{const L=life[a.id]||{},c=byCode[a.id];return `<tr class="${c?"open":""}" ${c?`data-open="${esc(c.id)}" tabindex="0"`:""}><td><b>${esc(a.id.replace(/^[A-Z]+-/,""))}</b></td><td class="t">${esc(a.title||"")}</td><td>${money(a.spend)}</td><td>${a.leads??0}</td><td>${Number(a.leads)?money(a.cpl):"-"}</td><td>${a.estimates??0}</td><td>${a.booked??0}</td><td>${L.cac!=null?money(L.cac):"-"}</td><td class="l">${vd(verdict(L,a))}</td></tr>`}).join("")||'<tr><td colspan="9">Nothing ran this week.</td></tr>'}
-</tbody></table></div>
-<p class="note">This week: spent, leads, estimates, booked. All-time: CAC (spend per booked job) and the verdict. "Too early" and "Barely shown" mean not enough data yet, not a loser. Atlas only reads results and recommends; you decide.</p>`;
+<div id="perf"></div>`;
+  renderPerf();
 }
+
+// ---------- By angle / By ad, with the This week / All time button ----------
+let perfWin="7d";
+const n0=v=>Number(v)||0;
+const per=(sp,k)=>n0(k)>0?money(n0(sp)/n0(k)):"-";
+const rate=(b,e)=>n0(e)>0?Math.round(n0(b)/n0(e)*100)+"%":"-";
+function renderPerf(){
+  const r=rep,el=$("perf");if(!r||!el)return;
+  const W=perfWin,ads=arr(r.ads),wants=arr(r.wants),all=W==="lifetime";
+  const life=Object.fromEntries(ads.filter(a=>a.win==="lifetime").map(a=>[a.id,a]));
+  const wlife=Object.fromEntries(wants.filter(a=>a.win==="lifetime").map(a=>[a.want,a]));
+  const list=ads.filter(a=>a.win===W&&n0(a.spend)>0).sort((a,b)=>b.spend-a.spend);
+  const est={};list.forEach(a=>{est[a.want]=(est[a.want]||0)+n0(a.estimates)});
+  const angles=wants.filter(a=>a.win===W&&n0(a.spend)>0).sort((a,b)=>b.spend-a.spend);
+  const byCode=Object.fromEntries(rows.filter(x=>x.code).map(x=>[x.code,x]));
+  const cells=(sp,ld,es,bk,cac)=>`<td>${money(sp)}</td><td>${n0(ld)}</td><td>${per(sp,ld)}</td><td>${n0(es)}</td><td>${per(sp,es)}</td><td>${n0(bk)}</td><td>${rate(bk,es)}</td><td>${cac!=null?money(cac):"-"}</td>`;
+  const head=`<th>Spent</th><th>Leads</th><th>Per lead</th><th>Estimates</th><th>Per estimate</th><th>Booked</th><th title="Share of estimates that became booked jobs">Estimate to booked</th><th title="Spend per booked job">CAC</th>`;
+  const dot=w=>`<i style="display:inline-block;width:10px;height:10px;border-radius:50%;border:1.5px solid #1A1A1A;background:${WANT[w]||"#888"};margin-right:6px"></i>`;
+  el.innerHTML=`<div class="seg" role="group" aria-label="Which numbers">
+<button type="button" data-win="7d" aria-pressed="${!all}">This week</button><button type="button" data-win="lifetime" aria-pressed="${all}">All time</button></div>
+<h2 class="sec">By angle</h2><p class="sub">What the viewer wants. ${all?"Every dollar since the first ad ran.":"The last 7 days."} The read is always all-time.</p>
+<div class="tbl"><table><thead><tr><th>Angle</th>${head}<th class="l">Read</th></tr></thead><tbody>
+${angles.map(a=>`<tr><td>${dot(a.want)}${esc(a.want)}</td>${cells(a.spend,a.leads,est[a.want],a.booked,a.cac)}<td class="l">${vd(verdict(wlife[a.want]))}</td></tr>`).join("")||`<tr><td colspan="10">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
+</tbody></table></div>
+<h2 class="sec">By ad</h2><p class="sub">${all?"Every ad that has spent money, killed ones included.":"Ads that spent money this week."} Biggest spend first. Tap an ad to open its card.</p>
+<div class="tbl"><table><thead><tr><th>Ad</th><th class="l">What it is</th>${head}<th class="l">Verdict</th></tr></thead><tbody>
+${list.map(a=>{const L=life[a.id]||{},c=byCode[a.id],off=all&&!n0(a.active);return `<tr class="${c?"open":""}" ${c?`data-open="${esc(c.id)}" tabindex="0"`:""}><td><b>${esc(a.id.replace(/^[A-Z]+-/,""))}</b>${off?' <span class="off">Off</span>':""}</td><td class="t">${esc(a.title||"")}</td>${cells(a.spend,a.leads,a.estimates,a.booked,a.cac)}<td class="l">${vd(verdict(L,all?L:a))}</td></tr>`}).join("")||`<tr><td colspan="11">Nothing ran ${all?"yet":"this week"}.</td></tr>`}
+</tbody></table></div>
+<p class="note">Per lead, per estimate and CAC are spend divided by leads, estimates and booked jobs. Estimate to booked is the share of estimates that became jobs. ${all?"":"This week's CAC is only this week's spend and jobs, so it is often blank; tap All time for the real one. "}The verdict is always all-time. "Too early" and "Barely shown" mean not enough data yet, not a loser. Atlas only reads results and recommends; you decide.</p>`;
+}
+$("v-week").addEventListener("click",e=>{const b=e.target.closest("[data-win]");if(b){perfWin=b.dataset.win;renderPerf()}});
 $("v-week").addEventListener("click",e=>{const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)});
 $("v-week").addEventListener("keydown",e=>{if(e.key==="Enter"){const t=e.target.closest("[data-open]");if(t)openCard(t.dataset.open)}});
 
