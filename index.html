@@ -73,6 +73,7 @@ textarea{min-height:96px}
 .go{font:400 16px "Bowlby One",sans-serif;min-height:48px;border-radius:999px;cursor:pointer;letter-spacing:.02em}
 .btns button:disabled{opacity:.4;cursor:not-allowed}
 .hint{font-size:13px;color:var(--mute);margin-top:8px}
+.metaname{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.metaname code{flex:1;min-width:0;font:700 15px/1.4 Montserrat,sans-serif;background:#fff;border:2px solid var(--ink);border-radius:10px;padding:10px 12px;user-select:all;overflow-wrap:anywhere}.metaname .go{padding:0 20px}
 .ghost{background:none;border:0;color:var(--red);font:700 14px Montserrat,sans-serif;cursor:pointer;padding:10px 0 0;min-height:44px;text-decoration:underline}
 button:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 #login{max-width:440px;margin:48px auto;display:none;box-shadow:5px 5px 0 var(--red)}
@@ -143,6 +144,10 @@ const done=r=>CHECK.filter((_,i)=>r.checks&&r.checks["c"+i]).length;
 const pl=(n,w)=>`${n} ${w}${n==1?"":"s"}`;
 const money=n=>n==null?"":"$"+Math.round(Number(n)).toLocaleString();
 const ago=t=>{if(!t)return"";const m=Math.round((Date.now()-new Date(t))/60000);return m<1?"just now":m<60?m+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+const AREA=a=>/croix/i.test(a||"")?"St Croix":/east metro/i.test(a||"")?"East Metro":(a||"");
+const metaName=r=>{const f=r.format||"",w=/^(Luke|Jared|Nathan)$/.test(r.who||"")?r.who:"",
+  tail=/^graphic/i.test(f)?"Graphic":/^image/i.test(f)?"Image "+AREA(r.area):((w||f.split(/[ ,]/)[0]||"Ad")+" "+AREA(r.area));
+  return [r.code,LEVEL[r.level],r.want,tail.trim()].filter(Boolean).join(" | ")};
 const lvl=r=>`${LEVEL[r.level]||""}${r.want?" · "+r.want:""}`;
 const hasRes=r=>!!r.results&&(Number(r.results.spend)>0||Number(r.results.leads)>0);
 const results=r=>hasRes(r)?`${money(r.results.spend)} spent · ${pl(r.results.leads??0,"lead")} · ${r.results.booked_jobs??0} booked`:"";
@@ -174,7 +179,7 @@ function detail(r){
 <div class="db">
 ${r.heads?`<div class="box heads"><h3>Heads up</h3><p>${esc(r.heads)}</p></div>`:""}
 ${hasRes(r)?`<div class="box"><h3>How it's doing</h3><p>${esc(results(r))}${r.results.cost_per_lead?` · ${esc(money(r.results.cost_per_lead))} a lead`:""}</p></div>`:""}
-${k==="launch"&&r.code?`<div class="box heads"><h3>When you upload it to Meta</h3><p>Start the ad name with <b>${esc(r.code)} |</b> (for example: ${esc(r.code)} | ${esc(lvl(r).replace(" · "," | "))} | ${esc(r.who||"Name")} ${esc(r.area||"Area")}). Then this card moves to Live by itself and shows its results.</p></div>`:""}
+${k==="launch"&&r.code?`<div class="box heads"><h3>Name it in Meta</h3><div class="metaname"><code>${esc(metaName(r))}</code><button type="button" class="go" id="copyname">Copy</button></div><div class="hint">Use this exact name. The card moves to Live once the ad runs.</div></div>`:""}
 <div class="box say"><h3>${run?"What it says":"Say this"}</h3>
 ${arr(r.hooks).length?`<span class="lab">${run?"Opening line":"Opening line (film all 3, we test which works)"}</span><ol>${arr(r.hooks).map(h=>`<li>${esc(h)}</li>`).join("")}</ol>`:""}
 ${r.body?`<span class="lab">Then</span><p>${esc(r.body)}</p>`:""}
@@ -235,6 +240,10 @@ dlg.addEventListener("click",e=>{
   const rb=e.target.closest("[data-rate]");
   if(rb){const r=rows.find(x=>x.id===openId),v=r&&r.rating===rb.dataset.rate?"":rb.dataset.rate,fb=$("fb");
     change("board_rate",{p_id:openId,p_rating:v,p_feedback:fb?fb.value:""},{rating:v||null});return}
+  if(e.target.id==="copyname"){const r=rows.find(x=>x.id===openId),t=r?metaName(r):"";
+    const old=()=>{const el=dlg.querySelector(".metaname code"),sel=getSelection(),rg=document.createRange();rg.selectNodeContents(el);sel.removeAllRanges();sel.addRange(rg);
+      let ok=false;try{ok=document.execCommand("copy")}catch{}say(ok?"Copied: "+t:"Couldn't copy. Press and hold the name to copy it.")};
+    (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>say("Copied: "+t),old);return}
   if(e.target.id==="retire"){const id=openId;dlg.close();change("board_move",{p_id:id,p_status:"Retired",p_order:null},{status:"Retired"});say("Taken off the board. It's still kept in Atlas.")}
 });
 dlg.addEventListener("close",()=>{if(!dlg.open)openId=null});
