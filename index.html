@@ -131,6 +131,18 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .seg button[aria-pressed=true]{background:var(--red);color:var(--bg)}
 .seg button:focus-visible{outline:3px solid var(--star);outline-offset:-3px}
 .off{display:inline-block;margin-left:4px;padding:0 6px;border-radius:999px;background:var(--moon);color:#444;font-size:11px;font-weight:700}
+#addbar{max-width:1500px;margin:12px auto 0;padding:0 20px;display:none}
+#addbar .go{padding:0 22px}
+.af{display:grid;gap:14px}
+.af .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.af label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.af label small{font-weight:500;color:var(--mute)}
+.af input[type=text],.af select{width:100%;font:500 16px/1.4 Montserrat,sans-serif;padding:10px 12px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);min-height:46px}
+.af .req{color:var(--red)}
+.af .err{color:var(--red);font-weight:700;margin:0;min-height:1.4em}
+.af .acts{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.af .acts .go{padding:0 22px}
+@media(max-width:560px){.af .two{grid-template-columns:1fr}}
 #howFrame{width:100%;height:80vh;border:2px solid var(--ink);border-radius:10px;background:#fff}
 @media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}.kpi b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
@@ -159,7 +171,12 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 </section>
 <p id="msg"></p>
 <section class="view" id="v-week"></section>
+<div id="addbar"><button class="go" id="addBtn" type="button">+ Add a script</button></div>
 <main id="board" class="view-board"></main>
+<datalist id="dl-who"><option value="Luke"><option value="Jared"><option value="Nathan"><option value="Jared + crew"></datalist>
+<datalist id="dl-area"><option value="St Croix Valley"><option value="East Metro"></datalist>
+<datalist id="dl-format"><option value="Talking head"><option value="Skit"><option value="Graphic video"><option value="Image"><option value="Before and after"></datalist>
+<datalist id="dl-length"><option value="15 sec"><option value="30 sec"><option value="45 sec"><option value="60 sec"></datalist>
 <section class="view" id="v-grid"></section>
 <section class="view" id="v-how"><iframe id="howFrame" title="How Atlas works" sandbox="allow-scripts allow-popups"></iframe></section>
 <footer>Out of this world</footer>
@@ -326,6 +343,7 @@ function show(t){
   msg.style.display=t==="scripts"?"block":"none";
   $("v-week").style.display=t==="week"?"block":"none";
   board.style.display=t==="scripts"?"grid":"none";
+  $("addbar").style.display=t==="scripts"&&me?"block":"none";
   $("v-grid").style.display=t==="grid"?"block":"none";
   $("v-how").style.display=t==="how"?"block":"none";
   if(t==="week"){if(!rep||Date.now()-repAt>6e5)loadReport();else renderWeek()}
@@ -457,11 +475,50 @@ async function loadHow(){
   catch(e){$("howFrame").srcdoc='<p style="font-family:sans-serif;padding:20px">This page is not ready yet.</p>'}
 }
 
+
+// ---------- Add a script ----------
+let addDraft={};
+const F=(n,lab,attrs="",hint="")=>`<label><span>${lab}${hint?` <small>${hint}</small>`:""}</span><input type="text" name="${n}" value="${esc(addDraft[n]||"")}" ${attrs}></label>`;
+function addForm(){
+  const sel=(n,lab,opts)=>`<label>${lab}<select name="${n}"><option value="">Not sure yet</option>${opts.map(([v,t])=>`<option value="${v}" ${String(addDraft[n]||"")===String(v)?"selected":""}>${t}</option>`).join("")}</select></label>`;
+  return `<div class="dh"><div><small>New script</small><h2>Add a script</h2></div><button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<form class="db af" id="addForm" novalidate>
+<div class="box">${F("title",'Title <span class="req">*</span>','maxlength="120" required autocomplete="off"',"a few words, like Holiday-free quote ad")}</div>
+<div class="box"><div class="two">${F("who","Who's in it",'list="dl-who" maxlength="60"')}${F("area","Area",'list="dl-area" maxlength="60"')}${F("format","Format",'list="dl-format" maxlength="60"')}${F("len","Length",'list="dl-length" maxlength="30"')}
+${sel("level","Level",[1,2,3,4,5].map(n=>[n,LEVEL[n]]))}${sel("want","Want (angle)",WANTS.map(w=>[w,w]))}</div></div>
+<div class="box say"><h3>Say this</h3><div class="af">
+${F("h1","Opening line 1",'maxlength="300"')}${F("h2","Opening line 2",'maxlength="300"',"optional, we test which works")}${F("h3","Opening line 3",'maxlength="300"',"optional")}
+<label>Then<textarea name="body" maxlength="4000">${esc(addDraft.body||"")}</textarea></label>
+${F("close","Close",'maxlength="1000"',"the one thing to do next")}</div></div>
+<div class="box"><label><span>How to film it <small>one shot per line</small></span><textarea name="steps" maxlength="4000">${esc(addDraft.steps||"")}</textarea></label></div>
+<div class="box"><label><span>Notes <small>anything else the team should know</small></span><textarea name="notes" maxlength="4000">${esc(addDraft.notes||"")}</textarea></label></div>
+<p class="err" id="addErr" role="alert"></p>
+<div class="acts"><button class="go" type="submit" id="addSave">Add to Waiting on Luke</button><button class="ghost" type="button" id="addCancel">Cancel</button></div>
+<div class="hint">It gets the next code (like ASTRO-033A) and lands at the top of Waiting on Luke. Only Luke moves it on to Ready to film.</div>
+</form>`;
+}
+const keepDraft=()=>{const f=$("addForm");if(f)addDraft=Object.fromEntries(new FormData(f).entries())};
+function openAdd(){openId=null;dlg.innerHTML=addForm();dlg.dataset.mode="add";if(!dlg.open)dlg.showModal();setTimeout(()=>{const t=dlg.querySelector('[name=title]');if(t)t.focus()},50)}
+$("addBtn").addEventListener("click",openAdd);
+dlg.addEventListener("close",()=>{if(dlg.dataset.mode==="add"){keepDraft();dlg.dataset.mode=""}});
+dlg.addEventListener("click",e=>{if(e.target.id==="addCancel"){addDraft={};dlg.dataset.mode="";dlg.close()}});
+dlg.addEventListener("submit",async e=>{
+  if(e.target.id!=="addForm")return;e.preventDefault();
+  const v=Object.fromEntries(new FormData(e.target).entries()),err=$("addErr"),btn=$("addSave");
+  if(!v.title.trim()){err.textContent="Give the script a title.";dlg.querySelector('[name=title]').focus();return}
+  const script={title:v.title,who:v.who,area:v.area,format:v.format,length:v.len,level:v.level||null,want:v.want||null,
+    hooks:[v.h1,v.h2,v.h3].filter(x=>x&&x.trim()),body:v.body,close:v.close,steps:v.steps,notes:v.notes};
+  btn.disabled=true;btn.textContent="Adding…";err.textContent="";busy++;
+  try{const row=await rpc("board_add",{p_script:script});addDraft={};dlg.dataset.mode="";dlg.close();put(row);
+    if(tab==="grid")renderGrid();say(`Added ${row.code||"it"} to Waiting on Luke.`)}
+  catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Add to Waiting on Luke"}
+  finally{busy--}
+});
 async function load(quiet){
   try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";["v-week","v-grid","v-how"].forEach(i=>$(i).style.display="none");rep=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how"].forEach(i=>$(i).style.display="none");rep=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
   $("login").style.display="none";msg.textContent="";
   try{me=await rpc("board_me")}
