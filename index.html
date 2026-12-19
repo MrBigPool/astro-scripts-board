@@ -144,6 +144,58 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 .af .acts .go{padding:0 22px}
 @media(max-width:560px){.af .two{grid-template-columns:1fr}}
 #howFrame{width:100%;height:80vh;border:2px solid var(--ink);border-radius:10px;background:#fff}
+/* Copy tab */
+.ctiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-top:14px}
+.ctiles .kpi b{font-size:28px;overflow-wrap:anywhere}
+body.cpm .ctiles .kpi b{font-size:24px}
+.cbar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin-top:28px}
+.cbar h2.sec{margin-top:0}.cbar .sub{margin-bottom:0}
+.pills{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pills button{font:700 13px Montserrat,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer}
+.pills.sm button{min-height:34px;font-size:12px;padding:0 12px}
+.pills button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.pills button:focus-visible,.c:focus-visible,.dcard:focus-visible{outline:3px solid var(--star);outline-offset:2px}
+.legend .sw{display:inline-block;width:14px;height:14px;border-radius:4px;border:2px solid var(--ink);margin-right:6px;vertical-align:-2px}
+#v-copy{max-width:1400px}
+#v-copy .grid table{width:100%;table-layout:fixed;min-width:900px}
+#v-copy .grid thead th:first-child{width:108px}
+#v-copy .grid td{width:auto}
+.c{display:block;width:100%;margin:0 0 4px;padding:4px 8px;border-radius:8px;font:600 11.5px/1.3 Montserrat,sans-serif;border:1.5px solid var(--ink);cursor:pointer;background:var(--moon);color:var(--ink);text-align:left;overflow-wrap:break-word;hyphens:auto}
+.warn .c{display:inline-block;width:auto;margin:2px}
+.c.w{background:var(--red);color:#fff;border-color:var(--red)}
+.c.v{background:#F6D9D6;border-color:var(--red)}
+.c.l{background:var(--sky)}
+.c.n{background:var(--moon)}
+.c.d{background:var(--card);border-style:dashed}
+.warn .c{background:#fff}
+.grid td.h2{background:#F8E3DF}.grid td.h1{background:#EDBDB6}
+.grid td.pick{outline:3px solid var(--star);outline-offset:1px}
+.grid td[data-box]{cursor:pointer}
+.grid td .s2{font-size:11px;font-weight:700;color:var(--mute);margin-top:2px}.grid td .s2.hit{color:var(--red)}
+.tbl td.txt{white-space:normal;min-width:220px;max-width:420px;text-align:left;font-weight:600}
+.tbl td small,.tbl small.pc{display:block;color:var(--mute);font-size:11.5px;font-weight:600;white-space:normal}
+.tbl td.h2{background:#F8E3DF}.tbl td.h1{background:#EDBDB6}
+.vd.w{background:var(--red);color:#fff;border-color:var(--red)}.vd.v{background:#F6D9D6}.vd.l{background:var(--sky)}.vd.n{background:var(--moon)}.vd.d{border-style:dashed}
+.dlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.dcard{text-align:left;background:var(--card);border:2px dashed var(--ink);border-radius:10px;padding:12px 14px;font:500 14px/1.45 Montserrat,sans-serif;color:var(--ink);cursor:pointer}
+.dcard small{display:block;color:var(--mute);font-weight:700;font-size:12px;margin-bottom:4px}
+.two-l{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.ver{padding:10px 0;border-top:1px solid #e4dccb}.ver:first-of-type{border-top:0;padding-top:0}.ver p{white-space:pre-wrap;margin:0 0 4px}
+.af textarea{min-height:110px}
+@media(max-width:700px){.two-l{grid-template-columns:1fr}.ctiles{grid-template-columns:1fr 1fr}.ctiles .kpi b,body.cpm .ctiles .kpi b{font-size:20px}}
+/* CPM brand (whole site switches when a CPM key signs in) */
+body.cpm{--bg:#F2F2F4;--col:#E5E5EA;--card:#FFFFFF;--ink:#0F0F0F;--mute:#6E6E73;--red:#BD342E;--star:#6aa9c4;--sky:#CFE6F5;--moon:#D6D6DA;--top:#0F0F0F;font-family:Inter,system-ui,sans-serif}
+body.cpm h1,body.cpm .view h2.sec,body.cpm .box h3,body.cpm .dh h2,body.cpm .col h2,body.cpm .card h3,body.cpm .kpi b,body.cpm .go{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
+body.cpm h1{color:#fff}
+body.cpm .kpi,body.cpm .box,body.cpm .tbl,body.cpm .card,body.cpm .chart,body.cpm .moves li,body.cpm .grid td,body.cpm .dcard{border-radius:6px;border-width:1.5px}
+body.cpm .kpi,body.cpm .tbl,body.cpm .card,body.cpm .box{box-shadow:0 1px 0 #D6D6DA}
+body.cpm .box h3{color:var(--ink)}
+body.cpm .pills button,body.cpm nav#tabs a,body.cpm .btns button,body.cpm .go{border-radius:4px;font-family:Inter,sans-serif}
+body.cpm .go{font-family:Archivo,sans-serif}
+body.cpm .grid td.h2,body.cpm .tbl td.h2{background:#FBE9E8}body.cpm .grid td.h1,body.cpm .tbl td.h1{background:#F4C9C6}
+body.cpm .c.v,body.cpm .vd.v{background:#F6D6D4}
+body.cpm footer{font:italic 900 15px Archivo,sans-serif;text-transform:uppercase;color:var(--mute);letter-spacing:.06em;padding-top:12px}
+body.cpm .grid td.empty{border-color:#C7C7CC}
 @media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}.kpi b{font-size:26px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
@@ -158,6 +210,7 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 <a href="#week" data-tab="week">This week</a>
 <a href="#scripts" data-tab="scripts">Scripts</a>
 <a href="#grid" data-tab="grid">Grid</a>
+<a href="#copy" data-tab="copy">Copy</a>
 <a href="#how" data-tab="how">How Atlas works</a>
 </nav>
 <section id="login" class="box">
@@ -178,6 +231,7 @@ nav#tabs a:focus-visible{outline:3px solid var(--star);outline-offset:2px}
 <datalist id="dl-format"><option value="Talking head"><option value="Skit"><option value="Graphic video"><option value="Image"><option value="Before and after"></datalist>
 <datalist id="dl-length"><option value="15 sec"><option value="30 sec"><option value="45 sec"><option value="60 sec"></datalist>
 <section class="view" id="v-grid"></section>
+<section class="view" id="v-copy"></section>
 <section class="view" id="v-how"><iframe id="howFrame" title="How Atlas works" sandbox="allow-scripts allow-popups"></iframe></section>
 <footer>Out of this world</footer>
 <dialog id="dlg"></dialog>
@@ -334,6 +388,7 @@ dlg.addEventListener("change",e=>{
 const TABS={week:{t:"This week",l:"What the ads did and what to do next. Numbers update every morning."},
   scripts:{t:"Scripts",l:"Tap a card to see what to say and how to film it. When you finish a step, drag the card to the next column or use Move to inside it."},
   grid:{t:"Grid",l:"Every ad and script in its box: what the viewer wants (across) and how ready they are to buy (down)."},
+  copy:{t:"Copy",l:"Every headline, primary text and description: which words bring cheap leads, and which ones turn into estimates and booked jobs."},
   how:{t:"How Atlas works",l:"The method behind every ad, script and Monday report."}};
 let tab="week",rep=null,repAt=0,howLoaded=false;
 function show(t){
@@ -346,9 +401,11 @@ function show(t){
   $("addbar").style.display=t==="scripts"&&me?"block":"none";
   $("v-grid").style.display=t==="grid"?"block":"none";
   $("v-how").style.display=t==="how"?"block":"none";
+  $("v-copy").style.display=t==="copy"?"block":"none";
   if(t==="week"){if(!rep||Date.now()-repAt>6e5)loadReport();else renderWeek()}
   if(t==="grid")renderGrid();
   if(t==="how"&&!howLoaded)loadHow();
+  if(t==="copy"){if(!copy||Date.now()-copyAt>6e5)loadCopy();renderCopy()}
 }
 const route=()=>{if(me)show((location.hash||"#week").slice(1))};
 window.addEventListener("hashchange",route);
@@ -476,6 +533,218 @@ async function loadHow(){
 }
 
 
+// ---------- Copy (the copy library, 12/18/2026) ----------
+// Data: board_copy (hourly cache, mb.site_cache kind 'copy'). Verdicts come from Atlas (mb.v_copy_scores), never here.
+const KINDS={primary_text:"Primary texts",headline:"Headlines",description:"Descriptions"};
+const KIND1={primary_text:"Primary text",headline:"Headline",description:"Description"};
+const VCLS={Winner:"w",Converts:"v","Still learning":"l","No leads yet":"n",Idea:"d",Draft:"d",Ready:"d","Not run":"n"};
+const VRANK={Winner:0,Converts:1,"Still learning":2,"No leads yet":3,Ready:4,Draft:5,Idea:6,"Not run":7};
+const DRAFTS=["Idea","Draft","Ready"];
+let copy=null,copyAt=0,cKind="primary_text",cShade="jobs",cWin="all",cBox=null,cAll=false,copyDraft={},cOpen=null;
+async function loadCopy(){
+  try{copy=await rpc("board_copy");copyAt=Date.now();if(tab==="copy")renderCopy();refreshCopyOpen()}
+  catch(e){if(e.message==="bad key"){signOut();return}if(!copy)$("v-copy").innerHTML='<p class="note">Can\'t reach Atlas right now. It will try again.</p>'}
+}
+const n2=v=>Number(v||0);
+const dol=v=>"$"+n2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
+const one=v=>{v=Math.round(n2(v)*10)/10;return Number.isInteger(v)?String(v):v.toFixed(1)};  // credited counts can be halves
+const pctOf=(a,b)=>n2(b)>0?Math.round(n2(a)/n2(b)*100)+"%":"";
+const S=f=>(cWin==="week"?f.week:f.all)||{};
+const isDraft=f=>DRAFTS.includes(f.status)&&!n2((f.all||{}).spend);
+const verdictOf=f=>isDraft(f)?f.status:((f.all||{}).verdict||"Not run");
+const visible=f=>n2(S(f).spend)>0||isDraft(f);
+const short=(t,n)=>t.length>n?t.slice(0,n-1).trimEnd()+"…":t;
+const sortFams=(a,b)=>n2(S(b).jobs)-n2(S(a).jobs)||n2(S(b).est)-n2(S(a).est)||(VRANK[verdictOf(a)]-VRANK[verdictOf(b)])
+  ||(S(a).cpl==null)-(S(b).cpl==null)||n2(S(a).cpl)-n2(S(b).cpl)||n2(S(b).spend)-n2(S(a).spend);
+function sums(list){
+  const o={spend:0,leads:0,est:0,jobs:0,val:0,crm:0};
+  list.forEach(f=>{const s=S(f);o.spend+=n2(s.spend);o.leads+=n2(s.leads);o.est+=n2(s.est);o.jobs+=n2(s.jobs);o.val+=n2(s.val);o.crm+=n2(s.crm)});
+  o.cpl=o.leads?o.spend/o.leads:null;return o;
+}
+const shadeCls=(v,max)=>v>0&&max>0?(v>=max*0.5?"h1":"h2"):"";
+
+function renderCopy(){
+  const el=$("v-copy");
+  if(!copy){el.innerHTML='<p class="note">Loading the copy…</p>';return}
+  const fams=arr(copy.families),R=copy.rules||{},A=(copy.account||{})[cWin==="week"?"7d":"lifetime"]||{},owner=!!copy.can_edit;
+  const kinds=cKind==="all"?Object.keys(KINDS):[cKind],kAng=cKind==="all"?"primary_text":cKind;
+  const inK=fams.filter(f=>kinds.includes(f.kind)),vis=inK.filter(visible);
+  // tiles
+  const cnt=v=>fams.filter(f=>verdictOf(f)===v).length;
+  const winBy=Object.keys(KINDS).map(k=>[k,fams.filter(f=>f.kind===k&&verdictOf(f)==="Winner").length]).filter(x=>x[1]);
+  const angK=WANTS.map(w=>{const l=fams.filter(f=>f.kind===kAng&&f.want===w);const all=l.reduce((o,f)=>{o.s+=n2((f.all||{}).spend);o.l+=n2((f.all||{}).leads);o.j+=n2((f.all||{}).jobs);return o},{s:0,l:0,j:0});return{w,...all}})
+    .filter(a=>a.l>0&&a.s>=n2(R.judge_spend)).sort((a,b)=>a.s/a.l-b.s/b.l);
+  const cheap=angK[0];
+  const boxes=k=>new Set(fams.filter(f=>f.kind===k&&f.want&&f.level&&n2(S(f).spend)>0).map(f=>f.want+f.level)).size;
+  const otherK=Object.keys(KINDS).filter(k=>k!==kAng);
+  const tiles=`<div class="ctiles">
+<div class="kpi"><span>Winners</span><b style="color:var(--red)">${cnt("Winner")}</b><small>${winBy.length?winBy.map(([k,n])=>pl(n,KIND1[k].toLowerCase())).join(", "):"cheap leads and booked jobs"}</small></div>
+<div class="kpi"><span>Converts</span><b>${cnt("Converts")}</b><small>cheap leads, jobs not proven yet</small></div>
+<div class="kpi"><span>Still learning</span><b>${cnt("Still learning")}</b><small>not enough spend to call</small></div>
+<div class="kpi"><span>Cheapest angle</span><b>${cheap?esc(cheap.w):"Not yet"}</b><small>${cheap?`${dol(cheap.s/cheap.l)} per lead in ${KINDS[kAng].toLowerCase()} · ${pl(one(cheap.j),"job")}`:`needs ${money(R.judge_spend)} spent`}</small></div>
+<div class="kpi"><span>Boxes tried</span><b>${boxes(kAng)} of 40</b><small>${KINDS[kAng].toLowerCase()} · ${otherK.map(k=>KINDS[k].toLowerCase()+" "+boxes(k)).join(", ")}</small></div>
+<div class="kpi"><span>Jobs from these ads</span><b style="color:var(--red)">${n2(A.jobs)}</b><small>${pl(n2(A.estimates),"estimate")} · ${money(A.booked_value)} booked</small></div>
+</div>`;
+  // needs a tag
+  const untag=fams.filter(f=>!f.want||!f.level);
+  const tagBox=untag.length?`<div class="warn"><b>${pl(untag.length,"new text")} need${untag.length==1?"s":""} an angle and level.</b> ${owner?"Tap one to tag it:":"Luke tags them."}
+<div style="margin-top:8px">${untag.map(f=>`<button type="button" class="c n" data-fam="${f.id}">${esc(KIND1[f.kind])}: ${esc(short(f.name,40))}</button>`).join("")}</div></div>`:"";
+  // grid
+  const cell=(w,L)=>vis.filter(f=>f.want===w&&+f.level===L).sort((a,b)=>VRANK[verdictOf(a)]-VRANK[verdictOf(b)]||n2(S(b).spend)-n2(S(a).spend));
+  const metric=l=>{if(cKind==="all"){return Math.max(0,...Object.keys(KINDS).map(k=>{const s=sums(l.filter(f=>f.kind===k));return cShade==="jobs"?s.jobs:cShade==="est"?s.est:s.leads}))}
+    const s=sums(l);return cShade==="jobs"?s.jobs:cShade==="est"?s.est:s.leads};
+  let max=0;[1,2,3,4,5].forEach(L=>WANTS.forEach(w=>{max=Math.max(max,metric(cell(w,L)))}));
+  const body=[1,2,3,4,5].map(L=>`<tr><th class="lv" scope="row">${esc(LEVEL[L])}</th>${WANTS.map(w=>{
+    const l=cell(w,L);if(!l.length)return '<td class="empty"></td>';
+    const s=sums(l),pick=cBox&&cBox.w===w&&cBox.L===L;
+    const chips=l.map(f=>`<button type="button" class="c ${VCLS[verdictOf(f)]||"n"}" data-fam="${f.id}" title="${esc(f.name)}">${cKind==="all"?esc(KIND1[f.kind][0])+": ":""}${esc(short(f.name,34))}</button>`).join("");
+    const sum=cKind==="all"?`<div class="sum">${pl(l.length,"text")}</div>`
+      :s.spend?`<div class="sum">${money(s.spend)} · ${pl(s.leads,"lead")}${s.leads?" · "+dol(s.cpl):""}</div><div class="s2${s.est||s.jobs?" hit":""}">${pl(one(s.est),"estimate")} · ${pl(one(s.jobs),"job")}${s.val?" · "+money(s.val):""}</div>`:"";
+    return `<td class="${shadeCls(metric(l),max)}${pick?" pick":""}" data-box="${w}|${L}">${chips}${sum}</td>`}).join("")}</tr>`).join("");
+  const empty=WANTS.filter(w=>!vis.some(f=>f.want===w));
+  const grid=`<div class="cbar"><div><h2 class="sec">The copy grid</h2><p class="sub">Every text in its box: what the reader wants (across) and how ready they are to buy (down).</p></div>
+<div class="pills" role="group" aria-label="Kind of copy">${[...Object.entries(KINDS),["all","All copy"]].map(([k,n])=>`<button type="button" data-ckind="${k}" aria-pressed="${cKind===k}">${n}</button>`).join("")}</div></div>
+<div class="cbar" style="margin-top:0;align-items:center">
+<div class="legend" style="margin:0"><span><i class="sw" style="background:var(--red)"></i>Winner</span><span><i class="sw" style="background:#F6D9D6;border-color:var(--red)"></i>Converts</span><span><i class="sw" style="background:var(--sky)"></i>Still learning</span><span><i class="sw" style="background:var(--moon)"></i>No leads yet</span><span><i class="sw" style="border-style:dashed;background:var(--card)"></i>Idea or draft</span></div>
+<div class="pills sm" role="group" aria-label="Shade boxes by"><span class="sub" style="margin:0 4px 0 0;align-self:center">Shade boxes by</span>${[["leads","Leads"],["est","Estimates"],["jobs","Booked jobs"]].map(([k,n])=>`<button type="button" data-shade="${k}" aria-pressed="${cShade===k}">${n}</button>`).join("")}</div></div>
+<div class="grid"><table><thead><tr><th></th>${WANTS.map(W=>`<th scope="col"><i style="background:${WANT[W]}"></i>${W}</th>`).join("")}</tr></thead><tbody>${body}</tbody></table></div>
+<p class="note">Darker box = more ${cShade==="jobs"?"booked jobs":cShade==="est"?"estimates":"leads"}.${empty.length?` ${empty.join(", ")} ${empty.length==1?"is":"are"} empty in every row.`:""} Tap a text to open it, or tap a box to list only its texts below.${cKind==="all"?" Pick one kind above to see the money in each box.":""}</p>`;
+  // ranked
+  let list=vis.filter(f=>!isDraft(f));if(cBox)list=list.filter(f=>f.want===cBox.w&&+f.level===cBox.L);
+  list.sort(sortFams);const shown=cAll?list:list.slice(0,25);
+  const rows_=shown.map((f,i)=>{const s=S(f),v=verdictOf(f),nv=arr(f.versions).length;
+    return `<tr class="open" data-fam="${f.id}"><td>${s.jobs>0||v==="Winner"||v==="Converts"?i+1:"·"}</td>
+<td class="txt">${esc(f.name)}<small>${cKind==="all"?esc(KIND1[f.kind])+" · ":""}${nv>1?nv+" versions · ":""}${f.running?"running":"off"}${n2(s.val)?" · "+money(s.val)+" booked":""}</small></td>
+<td class="l">${f.want?esc(f.want)+" · L"+f.level:"needs a tag"}</td><td>${money(s.spend)}</td><td>${n2(s.leads)}</td><td>${s.leads?dol(s.cpl):"none yet"}</td>
+<td>${one(s.est)}<small class="pc">${pctOf(s.est,s.crm)}</small></td><td>${one(s.jobs)}<small class="pc">${pctOf(s.jobs,s.crm)}</small></td>
+<td>${n2(s.jobs)?dol(s.cpj):"none yet"}</td><td class="l"><span class="vd ${VCLS[v]||""}">${esc(v)}</span></td></tr>`}).join("");
+  const ranked=`<div class="cbar"><div><h2 class="sec">${cKind==="all"?"All copy":KINDS[cKind]}, ranked</h2><p class="sub">Most booked jobs first, then estimates, then cost per lead. The % = out of the leads that reached the CRM through that text.${cBox?` Showing ${esc(LEVEL[cBox.L])} ${esc(cBox.w)} only.`:""}</p></div>
+${cBox?'<button type="button" class="ghost" data-clearbox="1">Show every box</button>':""}</div>
+${list.length?`<div class="tbl"><table><thead><tr><th class="l">#</th><th class="l">Text</th><th class="l">Angle</th><th>Spent</th><th>Leads</th><th>Per lead</th><th>Estimates</th><th>Jobs</th><th>Per job</th><th class="l">Verdict</th></tr></thead><tbody>${rows_}</tbody></table></div>
+${list.length>shown.length?`<button type="button" class="ghost" data-allrows="1">Show all ${list.length}</button>`:""}`:'<p class="note">Nothing ran here in this window.</p>'}`;
+  // drafts
+  const drafts=fams.filter(isDraft).filter(f=>kinds.includes(f.kind));
+  const draftBox=drafts.length?`<h2 class="sec">Ideas and drafts</h2><div class="dlist">${drafts.map(f=>`<button type="button" class="dcard" data-fam="${f.id}"><small>${esc(KIND1[f.kind])} · ${esc(f.status)}${f.want?" · "+esc(f.want)+" L"+f.level:""}</small>${esc(short(arr(f.versions)[0]?.text||f.name,140))}</button>`).join("")}</div>`:"";
+  // angles across all copy
+  const angRows=WANTS.map(w=>{const cells=Object.keys(KINDS).map(k=>sums(fams.filter(f=>f.kind===k&&f.want===w&&n2(S(f).spend)>0)));return{w,cells}});
+  const amax=Math.max(0,...angRows.flatMap(r=>r.cells.map(c=>c.jobs)));
+  const tried=angRows.filter(r=>r.cells.some(c=>c.spend>0)),never=angRows.filter(r=>!r.cells.some(c=>c.spend>0)).map(r=>r.w);
+  const angles=`<h2 class="sec">Angles across all copy</h2><p class="sub">For each angle and kind of copy: cost per lead, then estimates and booked jobs. Darker red = more booked jobs.</p>
+<div class="tbl"><table><thead><tr><th class="l">Angle</th>${Object.values(KINDS).map(n=>`<th class="l">${n}</th>`).join("")}</tr></thead><tbody>
+${tried.map(r=>`<tr><td class="l"><b>${esc(r.w)}</b></td>${r.cells.map(c=>c.spend?`<td class="l ${shadeCls(c.jobs,amax)}"><b>${c.leads?dol(c.cpl)+" per lead":"no leads yet"}</b><small class="pc">${money(c.spend)} · ${pl(c.leads,"lead")} · ${pl(one(c.est),"estimate")} · ${pl(one(c.jobs),"job")}${c.val?" · "+money(c.val):""}</small></td>`:'<td class="l"><small class="pc">not tried</small></td>').join("")}</tr>`).join("")}
+${never.length?`<tr><td class="l" style="color:var(--mute)"><b>${esc(never.join(", "))}</b></td><td class="l" colspan="3"><small class="pc">not tried in copy yet</small></td></tr>`:""}
+</tbody></table></div>`;
+  const rules=`<div class="box" style="margin-top:28px;box-shadow:4px 4px 0 var(--red)"><h3>How a text wins: two layers</h3><div class="two-l">
+<p><b>1. Converts.</b> It brings leads at ${money(R.target_cpl)} or less (the target), once it has spent ${money(R.judge_spend)}. The words get people to fill out the form.</p>
+<p><b>2. Winner.</b> It also has at least ${pl(n2(R.min_jobs),"booked job")}, at ${money(R.winner_cost_per_job)} or less per job (the ${money(R.avg_cost_per_job)} average so far, plus ${Math.round((n2(R.slack)-1)*100)}%). Those leads are real customers.</p></div></div>
+<div class="box"><h3>How a job gets matched to its copy</h3><p>Meta mixes several texts inside one ad and never says which one a person saw. So Atlas looks at the day each lead came in: if only one text in that ad got a lead that day, the lead (and its estimate and job) goes to that text. When two or more did, the credit is split between them, which is where numbers like 1.5 jobs come from.${copy.client==="cpm"?" The Fall Giveaway is left out.":""}</p></div>`;
+  const top=`<div class="cbar" style="margin-top:12px"><div class="seg" style="margin:0" role="group" aria-label="Window"><button type="button" data-cwin="week" aria-pressed="${cWin==="week"}">This week</button><button type="button" data-cwin="all" aria-pressed="${cWin==="all"}">All time</button></div>
+${owner?'<button type="button" class="go" id="cpAdd" style="padding:0 22px">+ Add copy</button>':""}</div>
+<p class="sub" style="margin-top:10px">${cWin==="week"?"The last 7 days":"Since "+(A.from?day(A.from):"the start")}. The verdict is always all-time. Built ${copy.built?new Date(copy.built).toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}):""}.</p>`;
+  el.innerHTML=top+tiles+tagBox+grid+ranked+draftBox+angles+rules;
+}
+
+$("v-copy").addEventListener("click",e=>{
+  const t=e.target;
+  const f=t.closest("[data-fam]");if(f){openFam(+f.dataset.fam);return}
+  const k=t.closest("[data-ckind]");if(k){cKind=k.dataset.ckind;cBox=null;cAll=false;renderCopy();return}
+  const s=t.closest("[data-shade]");if(s){cShade=s.dataset.shade;renderCopy();return}
+  const w=t.closest("[data-cwin]");if(w){cWin=w.dataset.cwin;renderCopy();return}
+  if(t.closest("[data-clearbox]")){cBox=null;renderCopy();return}
+  if(t.closest("[data-allrows]")){cAll=true;renderCopy();return}
+  if(t.id==="cpAdd"){openCopyAdd(null);return}
+  const b=t.closest("[data-box]");if(b&&cKind!=="all"){const [w2,L]=b.dataset.box.split("|");cBox=cBox&&cBox.w===w2&&cBox.L===+L?null:{w:w2,L:+L};cAll=false;renderCopy();
+    const h=[...$("v-copy").querySelectorAll("h2.sec")].find(x=>x.textContent.includes("ranked"));if(h&&cBox)h.scrollIntoView({behavior:"smooth",block:"start"})}
+});
+
+function famDetail(f){
+  const s=f.all||{},v=verdictOf(f),owner=!!copy.can_edit,vs=arr(f.versions);
+  const opt=(vals,cur,blank)=>`${blank!=null?`<option value="">${blank}</option>`:""}${vals.map(([x,n])=>`<option value="${x}" ${String(cur??"")===String(x)?"selected":""}>${n}</option>`).join("")}`;
+  return `<div class="dh"><div><small>${esc(KIND1[f.kind])} · ${esc(v)} · ${pl(vs.length,"version")}</small><h2>${esc(f.name)}</h2>
+<div class="chips">${f.want?`<span>${esc(f.want)}</span><span>${esc(LEVEL[f.level])}</span>`:"<span>Needs a tag</span>"}<span>${isDraft(f)?esc(f.status):f.running?"Running now":"Not running"}</span></div></div>
+<button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<div class="db">
+${n2(s.spend)?`<div class="kpis"><div class="kpi"><span>Spent</span><b>${money(s.spend)}</b></div><div class="kpi"><span>Leads</span><b>${n2(s.leads)}</b><small>${s.leads?dol(s.cpl)+" per lead":"none yet"}</small></div>
+<div class="kpi"><span>Estimates</span><b>${one(s.est)}</b><small>${pctOf(s.est,s.crm)} of its leads</small></div><div class="kpi"><span>Booked jobs</span><b>${one(s.jobs)}</b><small>${n2(s.jobs)?dol(s.cpj)+" per job · "+money(s.val):"none yet"}</small></div></div>`:'<p class="note" style="margin:0">Not in Meta yet. When these exact words run in an ad, Atlas starts counting them here by itself.</p>'}
+${f.why?`<div class="box"><h3>Why this tag</h3><p>${esc(f.why)}</p></div>`:""}
+<div class="box"><h3>${vs.length>1?"The versions":"The words"}</h3>${vs.map(x=>`<div class="ver"><p>${esc(x.text)}</p>${n2(x.spend)?`<div class="hint" style="margin:0">${money(x.spend)} · ${pl(n2(x.leads),"lead")} · ${pl(one(x.est),"estimate")} · ${pl(one(x.jobs),"job")}${n2(x.val)?" · "+money(x.val):""}${arr(x.ads).length?" · "+esc(arr(x.ads).join(", ")):""}</div>`:`<div class="hint" style="margin:0">${x.source==="meta"?"no spend in this window":"added by Luke, not in Meta yet"}</div>`}</div>`).join("")}</div>
+${f.notes?`<div class="box"><h3>Notes</h3><p>${esc(f.notes)}</p></div>`:""}
+${owner?`<form class="box af" id="cpEdit"><h3>Change it</h3><div class="two">
+<label>Angle<select name="want">${opt(WANTS.map(w=>[w,w]),f.want,"Needs a tag")}</select></label>
+<label>Level<select name="level">${opt([1,2,3,4,5].map(n=>[n,LEVEL[n]]),f.level,"Needs a tag")}</select></label>
+<label>Short name <small>the label in the grid</small><input type="text" name="name" maxlength="60" value="${esc(f.name)}"></label>
+<label>Status<select name="status">${opt([["","Follows Meta"],["Idea","Idea"],["Draft","Draft"],["Ready","Ready"],["Retired","Retire (hide it)"]],f.status??"")}</select></label></div>
+<label>Notes<textarea name="notes" maxlength="2000">${esc(f.notes||"")}</textarea></label>
+<p class="err" id="cpEditErr" role="alert"></p>
+<div class="acts"><button class="go" type="submit" id="cpSave">Save</button><button class="ghost" type="button" id="cpVersion">+ Add a version of this</button></div></form>`:""}
+</div>`;
+}
+function openFam(id){const f=arr(copy&&copy.families).find(x=>x.id===id);if(!f)return;openId=null;cOpen=id;dlg.dataset.mode="copy";dlg.innerHTML=famDetail(f);if(!dlg.open)dlg.showModal()}
+function refreshCopyOpen(){
+  if(!dlg.open||dlg.dataset.mode!=="copy"||cOpen==null)return;const f=arr(copy.families).find(x=>x.id===cOpen);if(!f){dlg.close();return}
+  if(dlg.contains(document.activeElement)&&/TEXTAREA|INPUT|SELECT/.test(document.activeElement.tagName))return;
+  const y=dlg.scrollTop;dlg.innerHTML=famDetail(f);dlg.scrollTop=y;
+}
+function copyAddForm(fam){
+  const d=copyDraft,f=fam!=null?arr(copy.families).find(x=>x.id===fam):null;
+  const opt=(vals,cur,blank)=>`${blank!=null?`<option value="">${blank}</option>`:""}${vals.map(([x,n])=>`<option value="${x}" ${String(cur??"")===String(x)?"selected":""}>${n}</option>`).join("")}`;
+  return `<div class="dh"><div><small>${f?"New version":"New copy"}</small><h2>${f?esc(f.name):"Add copy"}</h2></div><button class="x" id="close" type="button" aria-label="Close">×</button></div>
+<form class="db af" id="cpForm" novalidate>${f?`<input type="hidden" name="family" value="${f.id}"><input type="hidden" name="kind" value="${f.kind}">`:""}
+<div class="box">${f?"":`<label>Kind<select name="kind">${opt(Object.entries(KIND1),d.kind||(cKind==="all"?"headline":cKind))}</select></label>`}
+<label>The words <span class="req">*</span><textarea name="text" maxlength="3000" required>${esc(d.text||"")}</textarea></label></div>
+${f?"":`<div class="box"><div class="two"><label>Angle<select name="want">${opt(WANTS.map(w=>[w,w]),d.want,"Not sure yet")}</select></label>
+<label>Level<select name="level">${opt([1,2,3,4,5].map(n=>[n,LEVEL[n]]),d.level,"Not sure yet")}</select></label>
+<label>Status<select name="status">${opt([["Idea","Idea"],["Draft","Draft"],["Ready","Ready (approved, not in Meta yet)"]],d.status||"Draft")}</select></label>
+<label>Short name <small>optional, the label in the grid</small><input type="text" name="name" maxlength="60" value="${esc(d.name||"")}"></label></div>
+<label>Notes<textarea name="notes" maxlength="2000">${esc(d.notes||"")}</textarea></label></div>`}
+<p class="err" id="cpErr" role="alert"></p>
+<div class="acts"><button class="go" type="submit" id="cpGo">${f?"Add this version":"Add to the library"}</button><button class="ghost" type="button" id="cpCancel">Cancel</button></div>
+<div class="hint">When these exact words run in a Meta ad, Atlas moves them to Live and starts scoring them by itself.</div></form>`;
+}
+function openCopyAdd(fam){openId=null;cOpen=fam;dlg.dataset.mode="copyadd";dlg.innerHTML=copyAddForm(fam);if(!dlg.open)dlg.showModal();setTimeout(()=>{const t=dlg.querySelector('[name=text]');if(t)t.focus()},50)}
+dlg.addEventListener("close",()=>{if(dlg.dataset.mode==="copyadd"){const f=$("cpForm");if(f&&!f.querySelector('[name=family]'))copyDraft=Object.fromEntries(new FormData(f).entries())}
+  if((dlg.dataset.mode||"").startsWith("copy")){dlg.dataset.mode="";cOpen=null}});
+dlg.addEventListener("click",e=>{
+  if(!(dlg.dataset.mode||"").startsWith("copy"))return;
+  if(e.target.id==="cpCancel"){copyDraft={};dlg.close();return}
+  if(e.target.id==="cpVersion"){openCopyAdd(cOpen);return}
+});
+dlg.addEventListener("submit",async e=>{
+  if(e.target.id==="cpForm"){
+    e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries()),err=$("cpErr"),btn=$("cpGo"),label=btn.textContent;
+    if(!(v.text||"").trim()){err.textContent="Type the words.";dlg.querySelector('[name=text]').focus();return}
+    btn.disabled=true;btn.textContent="Adding…";err.textContent="";busy++;
+    try{const r=await rpc("board_copy_add",{p_copy:{kind:v.kind,text:v.text,want:v.want||null,level:v.level||null,status:v.status||null,name:v.name||null,notes:v.notes||null,family:v.family||null}});
+      if(!v.family)copyDraft={};dlg.close();await loadCopy();say(v.family?"Added the new version.":"Added to the library.");if(r&&r.family!=null&&!v.family)openFam(+r.family)}
+    catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent=label}
+    finally{busy--}
+    return}
+  if(e.target.id==="cpEdit"){
+    e.preventDefault();const v=Object.fromEntries(new FormData(e.target).entries()),err=$("cpEditErr"),btn=$("cpSave");
+    btn.disabled=true;btn.textContent="Saving…";err.textContent="";busy++;
+    const f0=arr(copy.families).find(x=>x.id===cOpen)||{},ch={};
+    [["want",f0.want],["level",f0.level],["name",f0.name],["status",f0.status],["notes",f0.notes]].forEach(([k,o])=>{if(String(v[k]??"")!==String(o??""))ch[k]=v[k]});
+    if(!Object.keys(ch).length){err.textContent="Nothing changed.";btn.disabled=false;btn.textContent="Save";busy--;return}
+    try{await rpc("board_copy_edit",{p_family:cOpen,p_changes:ch});
+      const retired=v.status==="Retired";if(retired)dlg.close();await loadCopy();say(retired?"Retired. It's still kept in Atlas.":"Saved.")}
+    catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Save"}
+    finally{busy--}
+  }
+});
+
+// ---------- branding by client ----------
+const BRAND={
+  astro:{logo:"logo-dark.png",alt:"Astro Painting Co.",w:171,h:64,title:"Atlas · Astro Painting",foot:"Out of this world"},
+  cpm:{logo:"cpm-logo.png",alt:"Collegiate Power Movers",w:192,h:52,title:"Atlas · Collegiate Power Movers",foot:"Collegiate Power Movers"}};
+function applyBrand(c){
+  const b=BRAND[c]||BRAND.astro,img=document.querySelector(".brand img");
+  document.body.classList.toggle("cpm",c==="cpm");
+  img.src=b.logo;img.alt=b.alt;img.width=b.w;img.height=b.h;document.title=b.title;document.querySelector("footer").textContent=b.foot;
+  if(c==="cpm"&&!$("fontCpm")){const l=document.createElement("link");l.id="fontCpm";l.rel="stylesheet";
+    l.href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Inter:wght@500;600;700&display=swap";document.head.appendChild(l)}
+}
+
+
 // ---------- Add a script ----------
 let addDraft={};
 const F=(n,lab,attrs="",hint="")=>`<label><span>${lab}${hint?` <small>${hint}</small>`:""}</span><input type="text" name="${n}" value="${esc(addDraft[n]||"")}" ${attrs}></label>`;
@@ -518,17 +787,18 @@ async function load(quiet){
   try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how"].forEach(i=>$(i).style.display="none");rep=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
   $("login").style.display="none";msg.textContent="";
   try{me=await rpc("board_me")}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work. Check it and try again."}else{msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
+  applyBrand(me.client);
   $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";$("tabs").style.display="flex";
   route();await load();
 }
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();key=$("keyIn").value.trim();$("loginErr").textContent="";try{localStorage.setItem("astroBoardKey",key)}catch{}$("keyIn").value="";start()});
 $("out").addEventListener("click",signOut);
-setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport()},15000);
+setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport();if(me&&tab==="copy"&&!busy&&!dlg.open&&Date.now()-copyAt>6e5)loadCopy()},15000);
 document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
 if(key)start();else signOut();
 }
