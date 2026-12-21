@@ -213,14 +213,25 @@ body.cpm .c.v,body.cpm .vd.v{background:#F6D6D4}
 body.cpm footer{font:italic 900 15px Archivo,sans-serif;text-transform:uppercase;color:var(--mute);letter-spacing:.06em;padding-top:12px}
 body.cpm .grid td.empty{border-color:#C7C7CC}
 @media(max-width:700px){#board{grid-auto-columns:85vw}.brand img{height:48px}.kpi b{font-size:26px}}
-@media(prefers-reduced-motion:reduce){.card{transition:none}}
+/* Clients page (515 key): always in the LSB look */
+#clients{max-width:900px;margin:36px auto;padding:0 20px;display:none}
+#clGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.cl{display:flex;flex-direction:column;text-align:left;background:var(--card);border:1px solid #D5DBE5;border-radius:10px;overflow:hidden;cursor:pointer;padding:0;font:inherit;color:var(--ink);box-shadow:0 1px 3px rgb(11 31 59/.08);transition:box-shadow .15s,transform .15s}
+.cl:hover{box-shadow:0 6px 18px rgb(11 31 59/.16);transform:translateY(-2px)}
+.cl:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.cl-logo{display:flex;align-items:center;justify-content:center;height:112px;padding:16px}
+.cl-logo img{max-height:60px;max-width:100%;width:auto;height:auto}
+.cl-name{font:800 17px Montserrat,sans-serif;padding:14px 16px 2px}
+.cl-go{font:700 13px Montserrat,sans-serif;color:var(--red);padding:0 16px 16px}
+#who button[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.card,.cl{transition:none}}
 </style>
 </head>
 <body class="lsb">
 <header><div>
 <div class="brand"><img src="lsb-logo-white.png" alt="Local Service Blueprint" width="283" height="64"><div><h1 id="title">Atlas</h1>
 <p id="lede">Your ads, your scripts and what to do next, in one place.</p></div></div>
-<div id="who"><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
+<div id="who"><span id="whoName"></span><button id="switch" type="button" hidden>Switch client</button><button id="out" type="button">Sign out</button></div>
 </div></header>
 <nav id="tabs" aria-label="Atlas">
 <a href="#week" data-tab="week">This week</a>
@@ -238,6 +249,7 @@ body.cpm .grid td.empty{border-color:#C7C7CC}
 <p class="err" id="loginErr" role="alert"></p>
 </form>
 </section>
+<section id="clients" aria-label="Your clients"><div id="clGrid"></div></section>
 <p id="msg"></p>
 <section class="view" id="v-week"></section>
 <div id="addbar"><button class="go" id="addBtn" type="button">+ Add a script</button></div>
@@ -272,13 +284,20 @@ const board=$("board"),msg=$("msg"),dlg=$("dlg"),toast=$("toast");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const arr=v=>Array.isArray(v)?v:[];
 let key=null,me=null,rows=[],openId=null,dragId=null,busy=0;
+// 515 key: "agency" = the list of clients it can open (null for a one-client key); "client" = the one this tab has open.
+// Each call goes out as key#client. "gen" changes on every switch, so an answer for the client you just left is dropped.
+let agency=null,agencyName="",client=null,gen=0;
 try{key=localStorage.getItem("astroBoardKey")}catch{}
 
 function say(t){toast.textContent=t;toast.style.display="block";clearTimeout(say.t);say.t=setTimeout(()=>toast.style.display="none",4500)}
 async function rpc(fn,args={}){
-  const r=await fetch(`${ATLAS}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({p_key:key,...args})});
+  const g=gen,k=client?key+"#"+client:key;
+  const r=await fetch(`${ATLAS}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:PUB,"Content-Type":"application/json"},body:JSON.stringify({p_key:k,...args})});
   const t=await r.text();
-  if(!r.ok){let m="";try{m=JSON.parse(t).message}catch{}throw new Error(m||`Atlas error ${r.status}`)}
+  if(g!==gen)throw new Error("switched");
+  if(!r.ok){let m="";try{m=JSON.parse(t).message}catch{}
+    if(m==="unknown client"&&agency){showClients();throw new Error("switched")}
+    throw new Error(m||`Atlas error ${r.status}`)}
   return JSON.parse(t);
 }
 const isOwner=()=>me&&me.role==="owner";
@@ -355,7 +374,7 @@ async function change(fn,args,optimistic){
   if(r&&optimistic){Object.assign(r,optimistic);render();refreshOpen()}
   busy++;
   try{put(await rpc(fn,args))}
-  catch(e){if(before)put(before);say(e.message==="bad key"?"Your key stopped working. Sign in again.":e.message||"That didn't save. Try again.");if(e.message==="bad key")signOut()}
+  catch(e){if(e.message==="switched")return;if(before)put(before);say(e.message==="bad key"?"Your key stopped working. Sign in again.":e.message||"That didn't save. Try again.");if(e.message==="bad key")signOut()}
   finally{busy--}
 }
 function move(id,toCol,beforeId){
@@ -447,7 +466,7 @@ const vd=v=>`<span class="vd ${vclass(v)}">${esc(v)}</span>`;
 async function loadReport(){
   const el=$("v-week");if(!rep)el.innerHTML='<p class="note">Loading this week…</p>';
   try{rep=await rpc("board_report");repAt=Date.now();if(tab==="week")renderWeek()}
-  catch(e){if(e.message==="bad key"){signOut();return}el.innerHTML=`<p class="warn">${esc(e.message||"Can't reach Atlas right now.")}</p>`}
+  catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();return}el.innerHTML=`<p class="warn">${esc(e.message||"Can't reach Atlas right now.")}</p>`}
 }
 function chart(daily){
   const d=arr(daily);if(!d.length)return"";
@@ -559,7 +578,7 @@ const DRAFTS=["Idea","Draft","Ready"];
 let copy=null,copyAt=0,cKind="primary_text",cShade="jobs",cWin="all",cBox=null,cAll=false,copyDraft={},cOpen=null;
 async function loadCopy(){
   try{copy=await rpc("board_copy");copyAt=Date.now();if(tab==="copy")renderCopy();refreshCopyOpen()}
-  catch(e){if(e.message==="bad key"){signOut();return}if(!copy)$("v-copy").innerHTML='<p class="note">Can\'t reach Atlas right now. It will try again.</p>'}
+  catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();return}if(!copy)$("v-copy").innerHTML='<p class="note">Can\'t reach Atlas right now. It will try again.</p>'}
 }
 const n2=v=>Number(v||0);
 const dol=v=>"$"+n2(v).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});
@@ -732,7 +751,7 @@ dlg.addEventListener("submit",async e=>{
     btn.disabled=true;btn.textContent="Adding…";err.textContent="";busy++;
     try{const r=await rpc("board_copy_add",{p_copy:{kind:v.kind,text:v.text,want:v.want||null,level:v.level||null,status:v.status||null,name:v.name||null,notes:v.notes||null,family:v.family||null}});
       if(!v.family)copyDraft={};dlg.close();await loadCopy();say(v.family?"Added the new version.":"Added to the library.");if(r&&r.family!=null&&!v.family)openFam(+r.family)}
-    catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent=label}
+    catch(x){if(x.message==="switched")return;if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent=label}
     finally{busy--}
     return}
   if(e.target.id==="cpEdit"){
@@ -743,16 +762,16 @@ dlg.addEventListener("submit",async e=>{
     if(!Object.keys(ch).length){err.textContent="Nothing changed.";btn.disabled=false;btn.textContent="Save";busy--;return}
     try{await rpc("board_copy_edit",{p_family:cOpen,p_changes:ch});
       const retired=v.status==="Retired";if(retired)dlg.close();await loadCopy();say(retired?"Retired. It's still kept in Atlas.":"Saved.")}
-    catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Save"}
+    catch(x){if(x.message==="switched")return;if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Save"}
     finally{busy--}
   }
 });
 
 // ---------- branding by client ----------
 const BRAND={
-  lsb:{logo:"lsb-logo-white.png",alt:"Local Service Blueprint",w:283,h:64,title:"Atlas · Local Service Blueprint",foot:"Local Service Blueprint",icon:"lsb-favicon.png"},
-  astro:{logo:"logo-dark.png",alt:"Astro Painting Co.",w:171,h:64,title:"Atlas · Astro Painting",foot:"Out of this world",icon:"favicon.png"},
-  cpm:{logo:"cpm-logo.png",alt:"Collegiate Power Movers",w:192,h:52,title:"Atlas · Collegiate Power Movers",foot:"Collegiate Power Movers",icon:"lsb-favicon.png"}};
+  lsb:{logo:"lsb-logo-white.png",alt:"Local Service Blueprint",w:283,h:64,title:"Atlas · Local Service Blueprint",foot:"Local Service Blueprint",icon:"lsb-favicon.png",top:"#0B1F3B"},
+  astro:{logo:"logo-dark.png",alt:"Astro Painting Co.",w:171,h:64,title:"Atlas · Astro Painting",foot:"Out of this world",icon:"favicon.png",top:"#1A1A1A"},
+  cpm:{logo:"cpm-logo.png",alt:"Collegiate Power Movers",w:192,h:52,title:"Atlas · Collegiate Power Movers",foot:"Collegiate Power Movers",icon:"lsb-favicon.png",top:"#0F0F0F"}};
 // Signed out, or a client with no look of its own yet: the 515 Local Service Blueprint look.
 // A new client's look = one BRAND entry, its logo file and a body.<slug> block of colors in the CSS.
 function applyBrand(c){
@@ -800,24 +819,59 @@ dlg.addEventListener("submit",async e=>{
   btn.disabled=true;btn.textContent="Adding…";err.textContent="";busy++;
   try{const row=await rpc("board_add",{p_script:script});addDraft={};dlg.dataset.mode="";dlg.close();put(row);
     if(tab==="grid")renderGrid();say(`Added ${row.code||"it"} to Waiting on Luke.`)}
-  catch(x){if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Add to Waiting on Luke"}
+  catch(x){if(x.message==="switched")return;if(x.message==="bad key"){signOut();return}err.textContent=x.message||"That didn't save. Try again.";btn.disabled=false;btn.textContent="Add to Waiting on Luke"}
   finally{busy--}
 });
 async function load(quiet){
   try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
-  catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
+  catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){applyBrand(null);key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(){gen++;applyBrand(null);key=null;me=null;rows=[];agency=null;client=null;$("clients").style.display="none";$("switch").hidden=true;setUrlClient(null);try{localStorage.removeItem("astroBoardKey");localStorage.removeItem("atlasLastClient");sessionStorage.removeItem("atlasClient")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
-  $("login").style.display="none";msg.textContent="";
+  $("login").style.display="none";msg.textContent="";client=null;agency=null;
   try{me=await rpc("board_me")}
-  catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work. Check it and try again."}else{msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
+  catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work. Check it and try again."}else{msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
+  if(me.agency){agency=arr(me.clients);agencyName=me.name;me=null;const c=pickClient();return c?openClient(c):showClients()}
   applyBrand(me.client);
   $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";$("tabs").style.display="flex";
   route();await load();
 }
 $("loginForm").addEventListener("submit",e=>{e.preventDefault();key=$("keyIn").value.trim();$("loginErr").textContent="";try{localStorage.setItem("astroBoardKey",key)}catch{}$("keyIn").value="";start()});
 $("out").addEventListener("click",signOut);
+// ---------- 515 key: Clients page and switching ----------
+function setUrlClient(c){try{const u=new URL(location.href);if(c)u.searchParams.set("c",c);else u.searchParams.delete("c");if(u.href!==location.href)history.replaceState(null,"",u)}catch{}}
+// Which client to open: ?c= in the link, else what this tab had open, else the last one on this device.
+// An empty value in this tab means you chose the Clients page, so a reload keeps you there.
+function pickClient(){
+  const ok=c=>c&&agency.some(x=>x.slug===c)?c:null;
+  let p="",t=null,l=null;try{p=(new URLSearchParams(location.search).get("c")||"").toLowerCase()}catch{}
+  try{t=sessionStorage.getItem("atlasClient");l=localStorage.getItem("atlasLastClient")}catch{}
+  if(ok(p))return p;if(t==="")return null;return ok(t)||ok(l);
+}
+function clearClientView(){
+  gen++;me=null;rows=[];rep=null;copy=null;openId=null;addDraft={};copyDraft={};board.innerHTML="";msg.textContent="";if(dlg.open)dlg.close();
+  ["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");board.style.display="none";$("addbar").style.display="none";$("tabs").style.display="none";msg.style.display="none";
+}
+function showClients(){
+  clearClientView();client=null;try{sessionStorage.setItem("atlasClient","")}catch{}setUrlClient(null);applyBrand(null);
+  $("title").textContent="Your clients";$("lede").textContent="Pick a business to open its ads, scripts and copy.";
+  $("whoName").textContent="Signed in as "+agencyName;$("who").style.display="flex";$("switch").hidden=true;
+  $("clGrid").innerHTML=agency.length?agency.map(c=>{const b=BRAND[c.slug]||BRAND.lsb;
+    return `<button type="button" class="cl" data-c="${esc(c.slug)}"><span class="cl-logo" style="background:${b.top}"><img src="${b.logo}" alt="" width="${b.w}" height="${b.h}"></span><span class="cl-name">${esc(c.name)}</span><span class="cl-go">Open →</span></button>`}).join("")
+    :'<p class="note">No active clients right now.</p>';
+  $("clients").style.display="block";
+}
+async function openClient(c){
+  clearClientView();client=c;$("clients").style.display="none";
+  try{sessionStorage.setItem("atlasClient",c);localStorage.setItem("atlasLastClient",c)}catch{}setUrlClient(c);
+  try{me=await rpc("board_me")}
+  catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else{msg.style.display="block";msg.textContent="Can't reach Atlas right now. Reload to try again."}return}
+  applyBrand(me.client);
+  $("whoName").textContent="Signed in as "+me.name;$("who").style.display="flex";$("switch").hidden=false;$("tabs").style.display="flex";
+  route();await load();
+}
+$("clGrid").addEventListener("click",e=>{const b=e.target.closest(".cl");if(b)openClient(b.dataset.c)});
+$("switch").addEventListener("click",showClients);
 setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport();if(me&&tab==="copy"&&!busy&&!dlg.open&&Date.now()-copyAt>6e5)loadCopy()},15000);
 document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
 if(key){try{applyBrand(localStorage.getItem("atlasBrand"))}catch{}start()}else signOut();
