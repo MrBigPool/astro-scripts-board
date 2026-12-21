@@ -826,7 +826,7 @@ async function load(quiet){
   try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
   catch(e){if(e.message==="switched")return;if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){gen++;applyBrand(null);key=null;me=null;rows=[];agency=null;client=null;$("clients").style.display="none";$("switch").hidden=true;setUrlClient(null);try{localStorage.removeItem("astroBoardKey");localStorage.removeItem("atlasLastClient");sessionStorage.removeItem("atlasClient")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(keepLink){gen++;applyBrand(null);key=null;me=null;rows=[];agency=null;client=null;$("clients").style.display="none";$("switch").hidden=true;if(keepLink!==true)setUrlClient(null);try{localStorage.removeItem("astroBoardKey");localStorage.removeItem("atlasLastClient");sessionStorage.removeItem("atlasClient")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
   $("login").style.display="none";msg.textContent="";client=null;agency=null;
   try{me=await rpc("board_me")}
@@ -874,7 +874,8 @@ $("clGrid").addEventListener("click",e=>{const b=e.target.closest(".cl");if(b)op
 $("switch").addEventListener("click",showClients);
 setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport();if(me&&tab==="copy"&&!busy&&!dlg.open&&Date.now()-copyAt>6e5)loadCopy()},15000);
 document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
-if(key){try{applyBrand(localStorage.getItem("atlasBrand"))}catch{}start()}else signOut();
+// Opening a link while signed out keeps its ?c=, so signing in with a 515 key opens that client.
+if(key){try{applyBrand(localStorage.getItem("atlasBrand"))}catch{}start()}else signOut(true);
 }
 </script>
 </body>
