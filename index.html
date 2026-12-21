@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Atlas · Astro Painting</title>
-<meta name="theme-color" content="#1A1A1A">
-<meta name="apple-mobile-web-app-title" content="Astro Scripts">
-<link rel="icon" type="image/png" href="favicon.png">
-<link rel="apple-touch-icon" href="icon-180.png">
+<title>Atlas · Local Service Blueprint</title>
+<meta name="theme-color" content="#0B1F3B">
+<meta name="apple-mobile-web-app-title" content="Atlas">
+<link rel="icon" type="image/png" href="lsb-favicon.png" id="favicon">
+<link rel="apple-touch-icon" href="lsb-icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Montserrat:wght@500;600;700&family=Yellowtail&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Montserrat:wght@500;600;700;800&family=Yellowtail&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light;--bg:#F4ECDD;--col:#EADFCB;--card:#FBF7EF;--ink:#1A1A1A;--mute:#6b6660;--red:#C8232A;--star:#55B8DA;--sky:#A9D6E5;--moon:#C9CDD1;--top:#1A1A1A}
 *{box-sizing:border-box;min-width:0}
@@ -183,6 +183,22 @@ body.cpm .ctiles .kpi b{font-size:24px}
 .ver{padding:10px 0;border-top:1px solid #e4dccb}.ver:first-of-type{border-top:0;padding-top:0}.ver p{white-space:pre-wrap;margin:0 0 4px}
 .af textarea{min-height:110px}
 @media(max-width:700px){.two-l{grid-template-columns:1fr}.ctiles{grid-template-columns:1fr 1fr}.ctiles .kpi b,body.cpm .ctiles .kpi b{font-size:20px}}
+/* 515 Local Service Blueprint look: signed out, and any client without a look of its own */
+body.lsb{--bg:#F8FAFC;--col:#E5E7EB;--card:#FFFFFF;--ink:#0B1F3B;--mute:#5B6474;--red:#0066FF;--star:#7FB0FF;--sky:#DCE9FF;--moon:#C3CCDA;--top:#0B1F3B}
+body.lsb h1,body.lsb .view h2.sec,body.lsb .box h3,body.lsb .dh h2,body.lsb .col h2,body.lsb .card h3,body.lsb .kpi b,body.lsb #login h3{font-family:Montserrat,sans-serif;font-weight:800;letter-spacing:-.01em}
+body.lsb .go,body.lsb .flag,body.lsb .moves li::before{font-family:Montserrat,sans-serif;font-weight:700}
+body.lsb h1{color:#fff}
+body.lsb .brand img{height:52px}
+body.lsb .ctiles .kpi b{font-size:24px}
+body.lsb .kpi,body.lsb .box,body.lsb .tbl,body.lsb .card,body.lsb .chart,body.lsb .moves li,body.lsb .grid td,body.lsb .dcard,body.lsb #login{border-radius:10px;border-width:1px;border-color:#D5DBE5}
+body.lsb .kpi,body.lsb .tbl,body.lsb .card,body.lsb .box,body.lsb .chart,body.lsb .moves li,body.lsb #login{box-shadow:0 1px 3px rgb(11 31 59/.08)}
+body.lsb .box h3{color:var(--ink)}
+body.lsb .go{box-shadow:none;border-color:var(--red);border-radius:10px}
+body.lsb .grid td.h2,body.lsb .tbl td.h2{background:#E6F0FF}body.lsb .grid td.h1,body.lsb .tbl td.h1{background:#BFD6FF}
+body.lsb .c.v,body.lsb .vd.v{background:#E6F0FF}
+body.lsb footer{font:700 13px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:.2em;color:var(--mute);padding-top:12px}
+body.lsb nav#tabs a{border-color:#2A3D5C}
+@media(max-width:700px){body.lsb .brand img{height:40px}}
 /* CPM brand (whole site switches when a CPM key signs in) */
 body.cpm{--bg:#F2F2F4;--col:#E5E5EA;--card:#FFFFFF;--ink:#0F0F0F;--mute:#6E6E73;--red:#BD342E;--star:#6aa9c4;--sky:#CFE6F5;--moon:#D6D6DA;--top:#0F0F0F;font-family:Inter,system-ui,sans-serif}
 body.cpm h1,body.cpm .view h2.sec,body.cpm .box h3,body.cpm .dh h2,body.cpm .col h2,body.cpm .card h3,body.cpm .kpi b,body.cpm .go{font-family:Archivo,sans-serif;font-style:italic;font-weight:900;text-transform:uppercase;letter-spacing:-.01em}
@@ -200,9 +216,9 @@ body.cpm .grid td.empty{border-color:#C7C7CC}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 </style>
 </head>
-<body>
+<body class="lsb">
 <header><div>
-<div class="brand"><img src="logo-dark.png" alt="Astro Painting Co." width="171" height="64"><div><h1 id="title">Atlas</h1>
+<div class="brand"><img src="lsb-logo-white.png" alt="Local Service Blueprint" width="283" height="64"><div><h1 id="title">Atlas</h1>
 <p id="lede">Your ads, your scripts and what to do next, in one place.</p></div></div>
 <div id="who"><span id="whoName"></span><button id="out" type="button">Sign out</button></div>
 </div></header>
@@ -233,7 +249,7 @@ body.cpm .grid td.empty{border-color:#C7C7CC}
 <section class="view" id="v-grid"></section>
 <section class="view" id="v-copy"></section>
 <section class="view" id="v-how"><iframe id="howFrame" title="How Atlas works" sandbox="allow-scripts allow-popups"></iframe></section>
-<footer>Out of this world</footer>
+<footer>Local Service Blueprint</footer>
 <dialog id="dlg"></dialog>
 <div id="toast" role="status"></div>
 <script>
@@ -437,11 +453,11 @@ function chart(daily){
   const d=arr(daily);if(!d.length)return"";
   const W=700,H=180,pad=28,bw=(W-pad*2)/d.length,max=Math.max(...d.map(x=>Number(x.spend)||0),1);
   const bars=d.map((x,i)=>{const h=(Number(x.spend)||0)/max*(H-60),X=pad+i*bw+bw*.15,Y=H-28-h,L=Number(x.leads)||0;
-    return `<g><title>${day(x.date)}: ${money(x.spend)} spent, ${pl(L,"lead")}</title><rect x="${X}" y="${Y}" width="${bw*.7}" height="${h}" rx="4" fill="#C8232A" stroke="#1A1A1A" stroke-width="1.5"/>
-${L?`<circle cx="${X+bw*.35}" cy="${Y-14}" r="10" fill="#55B8DA" stroke="#1A1A1A" stroke-width="1.5"/><text x="${X+bw*.35}" y="${Y-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">${L}</text>`:""}
+    return `<g><title>${day(x.date)}: ${money(x.spend)} spent, ${pl(L,"lead")}</title><rect x="${X}" y="${Y}" width="${bw*.7}" height="${h}" rx="4" fill="#C8232A" stroke="#1A1A1A" style="fill:var(--red);stroke:var(--ink)" stroke-width="1.5"/>
+${L?`<circle cx="${X+bw*.35}" cy="${Y-14}" r="10" fill="#55B8DA" stroke="#1A1A1A" style="fill:var(--star);stroke:var(--ink)" stroke-width="1.5"/><text x="${X+bw*.35}" y="${Y-10}" text-anchor="middle" font-size="11" font-weight="700" fill="#1A1A1A">${L}</text>`:""}
 <text x="${X+bw*.35}" y="${H-10}" text-anchor="middle" font-size="10" fill="#6b6660">${new Date(x.date+"T12:00:00").getDate()}</text></g>`}).join("");
   return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Spend per day for the last 14 days, with leads">${bars}</svg>
-<div class="legend"><span><i style="display:inline-block;width:12px;height:12px;background:#C8232A;border:1.5px solid #1A1A1A;border-radius:3px;vertical-align:-1px"></i> Spent that day</span><span><i style="display:inline-block;width:12px;height:12px;background:#55B8DA;border:1.5px solid #1A1A1A;border-radius:50%;vertical-align:-1px"></i> Leads that day</span></div></div>`;
+<div class="legend"><span><i style="display:inline-block;width:12px;height:12px;background:var(--red);border:1.5px solid var(--ink);border-radius:3px;vertical-align:-1px"></i> Spent that day</span><span><i style="display:inline-block;width:12px;height:12px;background:#55B8DA;border:1.5px solid #1A1A1A;border-radius:50%;vertical-align:-1px"></i> Leads that day</span></div></div>`;
 }
 function renderWeek(){
   const r=rep,el=$("v-week");if(!r)return;
@@ -734,13 +750,17 @@ dlg.addEventListener("submit",async e=>{
 
 // ---------- branding by client ----------
 const BRAND={
-  astro:{logo:"logo-dark.png",alt:"Astro Painting Co.",w:171,h:64,title:"Atlas · Astro Painting",foot:"Out of this world"},
-  cpm:{logo:"cpm-logo.png",alt:"Collegiate Power Movers",w:192,h:52,title:"Atlas · Collegiate Power Movers",foot:"Collegiate Power Movers"}};
+  lsb:{logo:"lsb-logo-white.png",alt:"Local Service Blueprint",w:283,h:64,title:"Atlas · Local Service Blueprint",foot:"Local Service Blueprint",icon:"lsb-favicon.png"},
+  astro:{logo:"logo-dark.png",alt:"Astro Painting Co.",w:171,h:64,title:"Atlas · Astro Painting",foot:"Out of this world",icon:"favicon.png"},
+  cpm:{logo:"cpm-logo.png",alt:"Collegiate Power Movers",w:192,h:52,title:"Atlas · Collegiate Power Movers",foot:"Collegiate Power Movers",icon:"lsb-favicon.png"}};
+// Signed out, or a client with no look of its own yet: the 515 Local Service Blueprint look.
+// A new client's look = one BRAND entry, its logo file and a body.<slug> block of colors in the CSS.
 function applyBrand(c){
-  const b=BRAND[c]||BRAND.astro,img=document.querySelector(".brand img");
-  document.body.classList.toggle("cpm",c==="cpm");
+  const k=BRAND[c]?c:"lsb",b=BRAND[k],img=document.querySelector(".brand img");
+  Object.keys(BRAND).forEach(x=>document.body.classList.toggle(x,x===k));
   img.src=b.logo;img.alt=b.alt;img.width=b.w;img.height=b.h;document.title=b.title;document.querySelector("footer").textContent=b.foot;
-  if(c==="cpm"&&!$("fontCpm")){const l=document.createElement("link");l.id="fontCpm";l.rel="stylesheet";
+  $("favicon").href=b.icon;try{localStorage.setItem("atlasBrand",k)}catch{}
+  if(k==="cpm"&&!$("fontCpm")){const l=document.createElement("link");l.id="fontCpm";l.rel="stylesheet";
     l.href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@1,800;1,900&family=Inter:wght@500;600;700&display=swap";document.head.appendChild(l)}
 }
 
@@ -787,7 +807,7 @@ async function load(quiet){
   try{rows=(await rpc("board_list")).filter(r=>r.status!=="Retired");msg.textContent=rows.length?"":"No scripts on the board yet.";render();refreshOpen();if(tab==="grid")renderGrid();if(tab==="week"&&rep)renderWeek()}
   catch(e){if(e.message==="bad key"){signOut();$("loginErr").textContent="That key didn't work."}else msg.textContent="Can't reach Atlas right now. It will keep trying."}
 }
-function signOut(){key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
+function signOut(){applyBrand(null);key=null;me=null;rows=[];try{localStorage.removeItem("astroBoardKey")}catch{}board.innerHTML="";msg.textContent="";$("who").style.display="none";$("tabs").style.display="none";$("addbar").style.display="none";["v-week","v-grid","v-how","v-copy"].forEach(i=>$(i).style.display="none");rep=null;copy=null;howLoaded=false;$("title").textContent="Atlas";$("lede").textContent="Your ads, your scripts and what to do next, in one place.";$("login").style.display="block";if(dlg.open)dlg.close()}
 async function start(){
   $("login").style.display="none";msg.textContent="";
   try{me=await rpc("board_me")}
@@ -800,7 +820,7 @@ $("loginForm").addEventListener("submit",e=>{e.preventDefault();key=$("keyIn").v
 $("out").addEventListener("click",signOut);
 setInterval(()=>{if(me&&!busy&&!dragId&&document.visibilityState==="visible")load(true);if(me&&tab==="week"&&Date.now()-repAt>6e5)loadReport();if(me&&tab==="copy"&&!busy&&!dlg.open&&Date.now()-copyAt>6e5)loadCopy()},15000);
 document.addEventListener("visibilitychange",()=>{if(me&&document.visibilityState==="visible")load(true)});
-if(key)start();else signOut();
+if(key){try{applyBrand(localStorage.getItem("atlasBrand"))}catch{}start()}else signOut();
 }
 </script>
 </body>
